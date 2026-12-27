@@ -5,7 +5,7 @@ One small Linux server on AWS runs the app. Caddy sits in front of it for HTTPS.
 ```
 Visitor's browser --https--> Caddy (:443) --> app container (:7860, React + FastAPI)
                                                   |-> Supabase prod (eu-central-1)
-                                                  '-> Google Gemini
+                                                  '-> GPT-OSS 120B via Groq, Gemini Flash-Lite fallback
 ```
 
 | Piece | Choice | Why |
@@ -124,6 +124,7 @@ bash deploy/aws/update.sh
 ```
 
 Use `deploy/aws/app.env.example` and set `APP_DOMAIN` to your own hostname from step 3.
+Set `GROQ_API_KEY` on the server for GPT-OSS. Keep `GEMINI_API_KEY` for fallback.
 Replace the example signing key with a newly generated secret. Copy the matching lines from `.env.prod` (its values
 have no quotes, which Docker's format needs). Never screenshot the nano screen or `.env.prod`:
 cutting a screenshot in half still shows half of each secret.

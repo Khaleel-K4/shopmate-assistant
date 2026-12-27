@@ -2,7 +2,7 @@
      role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
   <title id="title">ShopMate AI system architecture</title>
   <desc id="desc">A browser reaches React through Caddy on EC2. FastAPI verifies access,
-    calls Gemini, and runs the customer, analytics and invoice workflows. Only backend
+    calls GPT-OSS with Gemini fallback, and runs the customer, analytics and invoice workflows. Only backend
     code accesses Supabase. Generated queries use a separate read-only role.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -62,8 +62,8 @@
       <text x="840" y="151" class="tag">HOSTING · FRANKFURT</text>
       <text x="840" y="176" class="detail">EC2 runs Caddy and the app</text>
       <rect x="722" y="247" width="238" height="83" rx="12" fill="#F3EAF2" stroke="#957798"/>
-      <text x="841" y="282" class="heading">External Gemini API</text>
-      <text x="841" y="308" class="detail">Model calls via LangChain</text>
+      <text x="841" y="282" class="heading">GPT-OSS via Groq</text>
+      <text x="841" y="308" class="detail">Gemini fallback</text>
     </g>
 
     <!-- Each column follows one workflow down to its database operations. -->

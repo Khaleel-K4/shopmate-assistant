@@ -4,7 +4,7 @@
 
 ShopMate is a retail assistant that answers questions in English and Modern Standard Arabic. Customers can track orders and check store policies. Staff can turn a question into a chart or find a mistake in a supplier invoice.
 
-The **hosted demo** runs the [React and TypeScript frontend](#react-frontend-local-preview) with FastAPI and Gemini. The local example configuration uses GPT-OSS 120B on Groq with Gemini fallback. Streamlit is available locally.
+The **hosted demo** runs the [React and TypeScript frontend](#react-frontend-local-preview) with FastAPI. GPT-OSS 120B on Groq handles both model roles. Gemini 3.5 Flash-Lite handles fallback calls. Both providers may receive conversation context and tool results. Use fictional data only. Streamlit is available locally.
 
 **What changed for Arabic speakers?** In a [13-question retrieval test](evals/reports/retrieval_eval.md), translating Arabic questions before search raised the number of first-place matches from **5 to 12**.
 
@@ -15,7 +15,7 @@ Choose a demo account on the home page. No sign-up required. Log out to switch r
 | Choose | Try | What to look for |
 | --- | --- | --- |
 | **Customer support** | “Where is order 1271?” | The assistant looks up Hala’s order and shows that it has shipped. |
-| **Same chat** | هل يمكنني تغيير عنوان التوصيل لهذا الطلب؟ | The assistant should remember the order, explain in Arabic that the address cannot change after shipping and cite [shipping.md](data/policies/shipping.md). |
+| **Same chat** | هل يمكنني تغيير عنوان التوصيل لهذا الطلب؟ | The assistant should remember the order, explain in Arabic that the address cannot change after shipping as described in [shipping.md](data/policies/shipping.md). Citation display varies by answer. |
 | **Staff workspace** → **Ask your data** | “Show the number of orders per shipping city as a bar chart.” | Compare the chart and table, then select the **View query** icon. |
 | **Supplier invoices** → **Saved invoices** | Select `invoice_09.pdf`. | The [printed total](ui/samples/invoice_09.pdf) is **100 JOD too high**. The review shows the arithmetic and preserves the original amount. |
 
@@ -25,14 +25,14 @@ The demo accounts are shared. The fictional dataset uses Jordanian cities, price
 
 [Open the standalone architecture diagram (SVG)](docs/architecture.svg)
 
-Caddy handles HTTPS on a single [AWS EC2 instance](deploy/aws/README.md) in Frankfurt. [FastAPI](src/shopmate/api/app.py) serves the React bundle and the same-origin API under `/api`. The backend calls [Gemini through LangChain](src/shopmate/llm.py) and controls database access.
+Caddy handles HTTPS on a single [AWS EC2 instance](deploy/aws/README.md) in Frankfurt. [FastAPI](src/shopmate/api/app.py) serves the React bundle and the same-origin API under `/api`. The backend calls [Groq and Gemini through LangChain](src/shopmate/llm.py) and controls database access.
 
 ```mermaid
 flowchart TD
     accTitle: ShopMate AI request paths
-    accDescr: React calls FastAPI through Caddy. The backend calls Gemini and runs separate customer, analytics and invoice workflows before accessing PostgreSQL.
+    accDescr: React calls FastAPI through Caddy. The backend calls GPT-OSS with Gemini fallback and runs separate customer, analytics and invoice workflows before accessing PostgreSQL.
     web("Browser via HTTPS") --> proxy("Caddy") --> ui("React UI") --> api("FastAPI<br/>JWT and rate limits")
-    model("Gemini API<br/>via LangChain") <-.-> api
+    model("GPT-OSS 120B via Groq<br/>Gemini fallback") <-.-> api
 
     api --> chat["Customer chat<br/>LangGraph tool loop"]
     api --> ask["Staff analytics<br/>Routing and SQL drafts"]
@@ -63,7 +63,7 @@ flowchart TD
 
 ## Evaluation
 
-The [ten-case model comparison](evals/reports/model_comparison.md) and [bilingual conversation review](evals/reports/gpt_oss_conversations.md) informed the local model choice. These small trials used different conditions from the recorded Gemini evaluations below.
+The [ten-case model comparison](evals/reports/model_comparison.md) and [bilingual conversation review](evals/reports/gpt_oss_conversations.md) informed the production model choice. These small trials used different conditions from the recorded Gemini evaluations below.
 
 **Translating Arabic queries improved retrieval.** Across the same 13 Arabic questions, the expected policy ranked first in 5 cases with direct multilingual search and 12 after translation. The [comparison](evals/reports/retrieval_eval.md) scores source files, so a hit can still point to the wrong section.
 

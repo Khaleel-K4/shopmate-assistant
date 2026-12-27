@@ -263,7 +263,7 @@ Residual risks (accepted for the demo):
 
 ## Rate limits and the daily AI budget (Phase 6, step 6.3)
 
-The public demo runs on Gemini's free tier and a small shared server, and its logins are
+The public demo uses Groq with Gemini fallback on a small shared server, and its logins are
 public. Without limits, one visitor or one script could use up the day's free model quota
 (the demo is then dead for everyone until the quota resets), or keep the server busy with
 logins, which are slow on purpose (Argon2). The limits make that fail politely: HTTP 429
@@ -272,9 +272,9 @@ budget is used up, it resets at 00:00 UTC"), which the UI shows as is.
 
 | Layer | Where | Tests |
 |---|---|---|
-| **AI requests per visitor** (`/chat`, `/staff/ask`, `/staff/invoices`): 3 per minute (sliding 60 s) and 20 per UTC day, per IP address. 3, because the lite model allows 15 calls a minute for the whole app and one AI request takes 2-3 calls. A refused request isn't counted. | `rate_limiter.RateLimiter.allow_ai_request` | `test_the_sixth_ai_request_in_a_minute_is_refused`, `test_the_visitor_daily_limit_holds_until_midnight_utc`, `test_a_refused_request_is_not_counted` |
+| **AI requests per visitor** (`/chat`, `/staff/ask`, `/staff/invoices`): 3 per minute (sliding 60 s) and 20 per UTC day, per IP address. One request can involve several calls, including a fallback. A refused request isn't counted. | `rate_limiter.RateLimiter.allow_ai_request` | `test_the_sixth_ai_request_in_a_minute_is_refused`, `test_the_visitor_daily_limit_holds_until_midnight_utc`, `test_a_refused_request_is_not_counted` |
 | **AI requests per account**: 40 per day, whatever address uses it. The demo logins are shared, so no account can take the whole budget; the message suggests another demo account. | same | `test_an_account_is_limited_whatever_visitor_uses_it` |
-| **The whole app's Gemini calls per day** (200: under half of gemini-3.5-flash-lite's free 500 per day, see the reset-time risk below). Counted exactly after each request with the 5.5 usage recorder, failed requests included (their calls still count at Google). | `rate_limiter`, `api/limits.RequestLimits.ai_request` | `test_the_budget_counts_the_model_calls_a_request_made`, `test_model_calls_of_a_failed_request_still_count` |
+| **Shared daily model budget** (200 recorded calls). The usage recorder updates the budget after each request, including failed requests. | `rate_limiter`, `api/limits.RequestLimits.ai_request` | `test_the_budget_counts_the_model_calls_a_request_made`, `test_model_calls_of_a_failed_request_still_count` |
 | **Login, tickets and the saved-invoice list**: 10 per minute per visitor, checked before the database and the password hash. | `api/auth.py`, `api/tickets.py`, `api/staff.py` | `test_login_answers_429_before_checking_the_password`, `test_tickets_answer_429_after_the_limit`, `test_light_rate_limit_gives_429_before_the_database_is_asked` |
 | **Auth first.** A request without a valid token still gets 401/403, never 429: the limit is checked inside the endpoint, after the auth dependencies. | the endpoints | `test_a_missing_token_is_still_401_when_over_the_limit` |
 | **Bad invoice files count too**, so sending junk fast is limited like real uploads. | `api/staff.py` | `test_invoice_upload_answers_429_and_bad_files_count_too` |
@@ -298,16 +298,11 @@ The forwarding rules for the optional Streamlit interface are documented below.
 
 Residual risks (accepted for the demo):
 - **Counts live in memory.** A restart or a deploy resets them. Several servers would need Redis or Postgres.
-- **Google's day and ours don't line up.** Google resets the free quota at midnight Pacific
-  time (11:00 in Jordan in winter), we reset at 00:00 UTC (03:00 in Jordan). One Google day can
-  therefore see the end of one of our days and the start of the next: up to twice our budget.
-  That's why the budget (200) is under half of Google's daily limit (500). Resetting at
-  Pacific midnight instead would need time-zone data (a new dependency) for little gain.
-- **The budget can go a few calls over.** Calls are counted after a request, so the last
-  requests of the day, or several at the same moment, may pass the line by a few calls. The
-  budget leaves room below Google's limit, which is the real wall.
-- **Our budget doesn't see the owner's own runs.** Evals and smoke scripts on the same API
-  key use the same Google quota without going through the API.
+- **Provider quotas are independent.** The application resets its daily budget at
+  midnight UTC. Provider quotas may reset at other times. Concurrent requests,
+  retries, fallback attempts and separate evaluations can consume additional quota.
+- **Data can reach both providers.** When a model call fails, Gemini may receive
+  the same prompt and tool results as Groq. Use only fictional data in the demo.
 - **Many addresses beat per-address limits.** Someone with lots of IPs (a botnet, many
   IPv6 /64s) can get more than one visitor's share; the per-account and daily budget limits
   still cap the total. Real protection would add a CAPTCHA or a WAF in front.
