@@ -15,10 +15,6 @@ def get(path: str, **kwargs) -> bytes:
 
 def check() -> None:
     html = get("/")
-    # During migration the previous deployment still has its own monitor.
-    if b"Streamlit" in html and get("/_stcore/health").strip() == b"ok":
-        print("Legacy Streamlit demo healthy. React rollout pending.")
-        return
     script = re.search(rb'src="(/assets/[a-zA-Z0-9_.-]+\.js)"', html)
     if not script or not get(script[1].decode()):
         raise ValueError("React bundle unavailable")

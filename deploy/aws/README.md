@@ -3,7 +3,7 @@
 One small Linux server on AWS runs the app. Caddy sits in front of it for HTTPS.
 
 ```
-Visitor's browser --https--> Caddy (:443) --> app container (:7860, Streamlit + API inside)
+Visitor's browser --https--> Caddy (:443) --> app container (:7860, React + FastAPI)
                                                   |-> Supabase prod (eu-central-1)
                                                   '-> Google Gemini
 ```
@@ -98,8 +98,8 @@ title `aws-server`, paste it, and leave **Allow write access unticked** (read-on
 # 2. Use that key for github.com, then download the code.
 printf 'Host github.com\n  IdentityFile ~/.ssh/github_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
 chmod 600 ~/.ssh/config   # SSH ignores a config file that others could change
-git clone git@github.com:Khaleel-K4/shopmate-ai.git
-cd shopmate-ai
+git clone git@github.com:Khaleel-K4/shopmate-assistant.git shopmate-react
+cd shopmate-react
 ```
 
 The first connection asks whether to trust github.com: compare the fingerprint with
@@ -138,12 +138,22 @@ sample actions and no file picker. Local processes default to unrestricted PDF u
 Commit and push from the laptop, wait for CI to be green, then on the server:
 
 ```bash
-cd ~/shopmate-ai && bash deploy/aws/update.sh
+cd ~/shopmate-react && bash deploy/aws/update.sh
 ```
+
+### Deploying from a Git bundle
+
+The hosted React release was transferred as a Git bundle, keeping the old checkout
+available for rollback. For a bundle-based checkout, transfer the next verified
+bundle over SSH, fetch its main branch and fast-forward to the reviewed commit
+instead of pulling from GitHub. Use the release directory's Compose file with
+`--env-file /etc/shopmate/app.env`. Preserve the previous image before rebuilding,
+recreate Caddy if its mounted configuration changed and run
+`python3 scripts/check_demo.py` from the project root after startup.
 
 ## 6. Day-to-day
 
-All of these run on the server, in `~/shopmate-ai/deploy/aws`:
+All of these run on the server, in `~/shopmate-react/deploy/aws`:
 
 | What | Command |
 |---|---|

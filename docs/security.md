@@ -109,7 +109,7 @@ Residual risks:
 ### The saved-invoice list (6.6): `GET /staff/invoices`, the "Saved invoices" tab
 
 The public staff account is shared. AWS Compose sets `SHOPMATE_INVOICE_MODE=samples`
-for both processes. Streamlit processes only the bundled PDFs. FastAPI checks their
+and the hosted React build offers only the bundled PDFs. FastAPI checks their
 SHA-256 digests before tracing, extraction or storage and uses canonical filenames.
 The list filters by digest before applying its limit and replaces historical filenames.
 Local processes default to `all`. Set the variable in the process environment when
@@ -282,9 +282,12 @@ budget is used up, it resets at 00:00 UTC"), which the UI shows as is.
 
 ### Who the visitor is
 
-On the AWS server the path is browser -> Caddy (HTTPS) -> Streamlit -> FastAPI, the last
-two inside one container. The API only ever sees 127.0.0.1 (Streamlit), and Streamlit
-only sees Caddy.
+On AWS, Caddy is the only published service. It sets X-Forwarded-For to the TCP
+peer address and strips X-Visitor-IP. Uvicorn trusts forwarding headers on this
+private Docker network. Never expose the React container port directly. FastAPI
+serves the React assets and routes requests under /api. Access logging is disabled.
+
+The forwarding rules for the optional Streamlit interface are documented below.
 
 | Rule | Where | Tests |
 |---|---|---|

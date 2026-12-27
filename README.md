@@ -4,7 +4,7 @@
 
 ShopMate is a retail assistant that answers questions in English and Modern Standard Arabic. Customers can track orders and check store policies. Staff can turn a question into a chart or find a mistake in a supplier invoice.
 
-The **hosted demo** runs Streamlit with Gemini. The [React and TypeScript frontend](#react-frontend-local-preview) runs locally against the same FastAPI routes, with additional customer order views. The local example configuration uses GPT-OSS 120B on Groq with Gemini fallback.
+The **hosted demo** runs the [React and TypeScript frontend](#react-frontend-local-preview) with FastAPI and Gemini. The local example configuration uses GPT-OSS 120B on Groq with Gemini fallback. Streamlit is available locally.
 
 **What changed for Arabic speakers?** In a [13-question retrieval test](evals/reports/retrieval_eval.md), translating Arabic questions before search raised the number of first-place matches from **5 to 12**.
 
@@ -14,9 +14,9 @@ Choose a demo account on the home page. No sign-up required. Log out to switch r
 
 | Choose | Try | What to look for |
 | --- | --- | --- |
-| **Try as a customer** | “Where is order 1271?” | The assistant looks up Hala’s order and shows that it has shipped. |
+| **Customer support** | “Where is order 1271?” | The assistant looks up Hala’s order and shows that it has shipped. |
 | **Same chat** | هل يمكنني تغيير عنوان التوصيل لهذا الطلب؟ | The assistant should remember the order, explain in Arabic that the address cannot change after shipping and cite [shipping.md](data/policies/shipping.md). |
-| **Try as staff** → **Ask your data** | “Show the number of orders per shipping city as a bar chart.” | Compare the chart and table, then expand **SQL that ran**. |
+| **Staff workspace** → **Ask your data** | “Show the number of orders per shipping city as a bar chart.” | Compare the chart and table, then select the **View query** icon. |
 | **Supplier invoices** → **Saved invoices** | Select `invoice_09.pdf`. | The [printed total](ui/samples/invoice_09.pdf) is **100 JOD too high**. The review shows the arithmetic and preserves the original amount. |
 
 The demo accounts are shared. The fictional dataset uses Jordanian cities, prices in JOD and local store policies. The default limit is three AI requests per minute across both roles. Use fictional information only. The public site accepts [three sample PDFs](ui/samples/). Selecting a sample counts toward the limit even when the result is already saved. Local mode also accepts custom text-based PDFs and sends [extracted text](src/shopmate/invoices/extraction.py) to the configured model provider.
@@ -25,13 +25,13 @@ The demo accounts are shared. The fictional dataset uses Jordanian cities, price
 
 [Open the standalone architecture diagram (SVG)](docs/architecture.svg)
 
-Caddy handles HTTPS on a single [AWS EC2 instance](deploy/aws/README.md) in Frankfurt. It forwards requests to Streamlit. [Streamlit and FastAPI](scripts/start.sh) share a container, with FastAPI listening on loopback. The backend calls [Gemini through LangChain](src/shopmate/llm.py) and controls database access.
+Caddy handles HTTPS on a single [AWS EC2 instance](deploy/aws/README.md) in Frankfurt. [FastAPI](src/shopmate/api/app.py) serves the React bundle and the same-origin API under `/api`. The backend calls [Gemini through LangChain](src/shopmate/llm.py) and controls database access.
 
 ```mermaid
 flowchart TD
     accTitle: ShopMate AI request paths
-    accDescr: Streamlit calls a private FastAPI backend. The backend calls Gemini and runs separate customer, analytics and invoice workflows before accessing PostgreSQL.
-    web("Browser via HTTPS") --> proxy("Caddy") --> ui("Streamlit UI") --> api("FastAPI<br/>JWT and rate limits")
+    accDescr: React calls FastAPI through Caddy. The backend calls Gemini and runs separate customer, analytics and invoice workflows before accessing PostgreSQL.
+    web("Browser via HTTPS") --> proxy("Caddy") --> ui("React UI") --> api("FastAPI<br/>JWT and rate limits")
     model("Gemini API<br/>via LangChain") <-.-> api
 
     api --> chat["Customer chat<br/>LangGraph tool loop"]

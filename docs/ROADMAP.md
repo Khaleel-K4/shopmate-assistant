@@ -80,4 +80,4 @@ One step at a time. Tick the box when its "done when" is true, then commit.
 - [x] Compare [three models](../evals/reports/model_comparison.md) and verify [bilingual follow-ups and Gemini failover](../evals/reports/gpt_oss_conversations.md).
 - [x] Compare [keyword fusion and reranking](../evals/reports/hybrid_retrieval.md) against the existing E5 retriever.
 - [x] Build the [React frontend](../web/) and test the customer and staff workflows on desktop and mobile.
-- [ ] Decide whether to switch the hosted demo from Streamlit to React. Verify request limits, sample-only invoices and deployment health checks before switching.
+- [x] Serve React and FastAPI together on AWS with sample-only invoices and scheduled demo checks.
