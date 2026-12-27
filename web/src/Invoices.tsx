@@ -324,46 +324,61 @@ export default function Invoices({ session }: { session: Session }) {
         </section>
       ) : (
         <div className="invoiceStart">
-          <div
-            className="drop"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              select(e.dataTransfer.files[0]);
-            }}
-          >
-            <div className="tile">
-              <Upload />
+          {import.meta.env.VITE_SAMPLE_ONLY === "true" ? (
+            <div className="drop">
+              <div className="tile">
+                <FileText />
+              </div>
+              <h2>{t("Demo invoices", "فواتير تجريبية")}</h2>
+              <small>
+                {t(
+                  "Use one of the three samples. Personal uploads are disabled.",
+                  "اختر إحدى الفواتير الثلاث. رفع الملفات الشخصية غير متاح.",
+                )}
+              </small>
             </div>
-            <h2>{file?.name || t("Drop a PDF here", "أفلِت ملف PDF هنا")}</h2>
-            <small>
-              {t(
-                "Text-based PDF · Up to 5 MB",
-                "ملف نصي بصيغة PDF · حتى ٥ ميغابايت",
-              )}
-            </small>
-            <div className="inline">
-              <label className="secondary file">
-                {t("Choose file", "اختر ملفاً")}
-                <input
-                  type="file"
-                  accept=".pdf,application/pdf"
-                  onChange={(e) => select(e.target.files?.[0])}
-                />
-              </label>
-              {file && (
-                <button className="primary" onClick={() => upload(file)}>
-                  {t("Check and save", "تحقق واحفظ")}
-                </button>
-              )}
+          ) : (
+            <div
+              className="drop"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                select(e.dataTransfer.files[0]);
+              }}
+            >
+              <div className="tile">
+                <Upload />
+              </div>
+              <h2>{file?.name || t("Drop a PDF here", "أفلِت ملف PDF هنا")}</h2>
+              <small>
+                {t(
+                  "Text-based PDF · Up to 5 MB",
+                  "ملف نصي بصيغة PDF · حتى ٥ ميغابايت",
+                )}
+              </small>
+              <div className="inline">
+                <label className="secondary file">
+                  {t("Choose file", "اختر ملفاً")}
+                  <input
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    onChange={(e) => select(e.target.files?.[0])}
+                  />
+                </label>
+                {file && (
+                  <button className="primary" onClick={() => upload(file)}>
+                    {t("Check and save", "تحقق واحفظ")}
+                  </button>
+                )}
+              </div>
+              <small>
+                {t(
+                  "Use fictional data only. Extracted text goes to the AI provider.",
+                  "استخدم بيانات وهمية فقط. يُرسل النص المستخرج إلى مزوّد الذكاء الاصطناعي.",
+                )}
+              </small>
             </div>
-            <small>
-              {t(
-                "Use fictional data only. Extracted text goes to the AI provider.",
-                "استخدم بيانات وهمية فقط. يُرسل النص المستخرج إلى مزوّد الذكاء الاصطناعي.",
-              )}
-            </small>
-          </div>
+          )}
           <section>
             <h2>{t("Try a sample", "جرّب نموذجاً")}</h2>
             <p>

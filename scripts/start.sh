@@ -18,7 +18,7 @@ set -eu
 # replaces forwarding headers. Never publish this container port directly.
 if [ "${SHOPMATE_UI:-streamlit}" = react ]; then
     exec uvicorn shopmate.api.app:production --factory --host 0.0.0.0 --port 7860 \
-        --proxy-headers --forwarded-allow-ips='*'
+        --no-access-log --proxy-headers --forwarded-allow-ips='*'
 fi
 
 API_URL="http://127.0.0.1:8000"

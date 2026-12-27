@@ -6,7 +6,7 @@ RUN npm ci
 COPY web/ ./
 COPY data/policies/ ../data/policies/
 COPY ui/samples/ ../ui/samples/
-RUN npm run build
+RUN VITE_SAMPLE_ONLY=true npm run build
 
 FROM python:3.12.16-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
 
