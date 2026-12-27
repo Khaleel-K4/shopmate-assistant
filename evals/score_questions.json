@@ -1,0 +1,30 @@
+{
+  "_comment": "Step 2.5: top retrieval scores for questions the policies cover vs. don't. English only, so the check needs no LLM calls. Used to choose MIN_POLICY_SCORE in src/shopmate/tools/customer_tools.py.",
+  "covered": [
+    "Can I send back earbuds after I opened the box?",
+    "How long is the warranty on a TV?",
+    "How many days does delivery to Irbid take?",
+    "Is sales tax included in the prices on your website?",
+    "My order was already shipped. Can I still cancel it?",
+    "Can I pay cash on delivery?",
+    "What are the conditions for buying in installments?",
+    "What time does the Irbid branch open?",
+    "Do you share my personal data?",
+    "Can I return a phone if it is defective?",
+    "Is delivery free?"
+  ],
+  "not_covered": [
+    "Do you sell cars?",
+    "What is the capital of France?",
+    "How do I cook mansaf?",
+    "Can I pay with Bitcoin?",
+    "Do you offer phone repair services?",
+    "Do you have a loyalty points program?",
+    "Can I trade in my old laptop?",
+    "What is the weather in Amman tomorrow?",
+    "Do you have gift cards?",
+    "Can I pick up my order from a locker?",
+    "Who won the football match yesterday?",
+    "Do you sell iPhone 17 Pro?"
+  ]
+}

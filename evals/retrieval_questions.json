@@ -1,0 +1,77 @@
+[
+  {
+    "question": "Can I send back earbuds after I opened the box?",
+    "language": "en",
+    "expected_source": "returns.md"
+  },
+  {
+    "question": "How long is the warranty on a TV?",
+    "language": "en",
+    "expected_source": "warranty.md"
+  },
+  {
+    "question": "How many days does delivery to Irbid take?",
+    "language": "en",
+    "expected_source": "shipping.md"
+  },
+  {
+    "question": "Is sales tax included in the prices on your website?",
+    "language": "en",
+    "expected_source": "payment.md"
+  },
+  {
+    "question": "My order was already shipped. Can I still cancel it?",
+    "language": "en",
+    "expected_source": "cancellation.md"
+  },
+  {
+    "question": "هل يمكنني الدفع نقداً عند الاستلام؟",
+    "language": "ar",
+    "expected_source": "payment.md"
+  },
+  {
+    "question": "ما هي شروط الشراء بالتقسيط؟",
+    "language": "ar",
+    "expected_source": "installments.md"
+  },
+  {
+    "question": "ما هي أوقات دوام الفروع يوم الجمعة؟",
+    "language": "ar",
+    "expected_source": "branches.md"
+  },
+  {
+    "question": "هل تشاركون بياناتي الشخصية مع جهات أخرى؟",
+    "language": "ar",
+    "expected_source": "privacy.md"
+  },
+  {
+    "question": "كم يوماً لدي لإرجاع منتج لا أريده؟",
+    "language": "ar",
+    "expected_source": "returns.md"
+  },
+  {
+    "question": "ما هي مدة الكفالة على التلفزيون؟",
+    "language": "ar",
+    "expected_source": "warranty.md"
+  },
+  {
+    "question": "كم سنة كفالة اللابتوب؟",
+    "language": "ar",
+    "expected_source": "warranty.md"
+  },
+  {
+    "question": "الشاشة انكسرت بعد ما وقع الجهاز، هل الكفالة بتغطي التصليح؟",
+    "language": "ar",
+    "expected_source": "warranty.md"
+  },
+  {
+    "question": "قديش بياخد التوصيل لعمّان؟",
+    "language": "ar",
+    "expected_source": "shipping.md"
+  },
+  {
+    "question": "طلبت امبارح، بقدر ألغي الطلب؟",
+    "language": "ar",
+    "expected_source": "cancellation.md"
+  }
+]

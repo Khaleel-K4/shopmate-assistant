@@ -1,0 +1,26 @@
+# Caddy in front of ShopMate (step 6.5): HTTPS for the site, everything passed to the app.
+#
+# Caddy gets the certificate from Let's Encrypt by itself, renews it before it expires, and
+# redirects http:// to https://. reverse_proxy also carries Streamlit's websocket, and sets
+# X-Forwarded-For to the visitor's address as ONE entry (whatever the visitor sent in that
+# header is dropped). That is why the app runs with TRUSTED_PROXY_HOPS=1
+# (src/shopmate/visitor_ip.py).
+
+{$APP_DOMAIN} {
+	reverse_proxy app:7860
+
+	header {
+		# Browsers must use HTTPS for this site for a year, even if someone types http://.
+		Strict-Transport-Security "max-age=31536000"
+		# No other site may show this app inside a frame (blocks "clickjacking").
+		X-Frame-Options "DENY"
+		# Browsers must not guess file types (a text file can't be run as a script).
+		X-Content-Type-Options "nosniff"
+		# Other sites only learn that the visitor came from this domain, not the full URL.
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Don't advertise the web server's name, nor the proxy in between (reverse_proxy adds
+		# "Via: 1.1 Caddy"). Deleting a header is applied to the final response, after the proxy.
+		-Server
+		-Via
+	}
+}

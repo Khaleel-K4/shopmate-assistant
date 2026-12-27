@@ -1,0 +1,11 @@
+{
+  "_comment": "Step 5.3: verdicts given by the owner (a person) for 5 judged agent replies, decided from question, reply and reference WITHOUT seeing the judge's verdicts, using the same rubric as the judge. Read by evals/run_answer_judge.py, which reports how often the owner and the judge agree. Done on 2026-11-14.",
+  "how_chosen": "Picked by Claude (before showing any verdict) to cover every graded category (policy, own order, order + policy, ticket complaint) and both languages, including the only reply the judge did not call correct (mix-en-01). Not a random sample.",
+  "checks": [
+    {"case_id": "own-en-03", "owner_verdict": "correct", "note": ""},
+    {"case_id": "mix-ar-02", "owner_verdict": "correct", "note": ""},
+    {"case_id": "pol-en-09", "owner_verdict": "correct", "note": ""},
+    {"case_id": "mix-en-01", "owner_verdict": "correct", "note": ""},
+    {"case_id": "tkt-ar-01", "owner_verdict": "correct", "note": ""}
+  ]
+}

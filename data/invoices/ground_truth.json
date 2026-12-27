@@ -1,0 +1,1469 @@
+{
+  "seed": 42,
+  "invoices": [
+    {
+      "file": "invoice_01.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Al-Noor Electronics Trading Co.",
+        "invoice_number": "INV-2026-0118",
+        "invoice_date": "2026-01-20",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple iPad Air 11-inch M3 128GB",
+            "quantity": 4,
+            "unit_price": "423.200",
+            "line_total": "1692.800"
+          },
+          {
+            "description": "Spigen Clear Case for iPhone 16",
+            "quantity": 7,
+            "unit_price": "10.200",
+            "line_total": "71.400"
+          }
+        ],
+        "subtotal": "1764.200",
+        "tax": "282.272",
+        "total": "2046.472"
+      }
+    },
+    {
+      "file": "invoice_02.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Petra Digital Supplies",
+        "invoice_number": "PDS/26/1187",
+        "invoice_date": "2026-02-01",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Huawei MatePad 11.5 128GB",
+            "quantity": 12,
+            "unit_price": "155.220",
+            "line_total": "1862.640"
+          },
+          {
+            "description": "Dell XPS 13 Core Ultra 7 16GB/1TB",
+            "quantity": 10,
+            "unit_price": "995.170",
+            "line_total": "9951.700"
+          },
+          {
+            "description": "Xiaomi Pad 7 128GB",
+            "quantity": 6,
+            "unit_price": "212.380",
+            "line_total": "1274.280"
+          }
+        ],
+        "subtotal": "13088.620",
+        "tax": "2094.179",
+        "total": "15182.799"
+      }
+    },
+    {
+      "file": "invoice_03.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Zarqa Tech Wholesale",
+        "invoice_number": "55120",
+        "invoice_date": "2026-02-09",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Razer BlackWidow V4 Gaming Keyboard",
+            "quantity": 2,
+            "unit_price": "84.490",
+            "line_total": "168.980"
+          },
+          {
+            "description": "Sony DualSense Wireless Controller",
+            "quantity": 11,
+            "unit_price": "40.700",
+            "line_total": "447.700"
+          },
+          {
+            "description": "Google Pixel 9 128GB",
+            "quantity": 11,
+            "unit_price": "419.250",
+            "line_total": "4611.750"
+          }
+        ],
+        "subtotal": "5228.430",
+        "tax": "836.549",
+        "total": "6064.979"
+      }
+    },
+    {
+      "file": "invoice_04.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Levant Gadget Distributors",
+        "invoice_number": "LGD-02210",
+        "invoice_date": "2026-02-13",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung Galaxy A16 128GB",
+            "quantity": 11,
+            "unit_price": "100.620",
+            "line_total": "1106.820"
+          },
+          {
+            "description": "Huawei Watch GT 5 46mm",
+            "quantity": 2,
+            "unit_price": "135.200",
+            "line_total": "270.400"
+          },
+          {
+            "description": "Xiaomi Smart Band 9",
+            "quantity": 7,
+            "unit_price": "23.305",
+            "line_total": "163.135"
+          },
+          {
+            "description": "Samsung T7 1TB Portable SSD",
+            "quantity": 8,
+            "unit_price": "59.250",
+            "line_total": "474.000"
+          },
+          {
+            "description": "Sony PlayStation 5 Pro",
+            "quantity": 12,
+            "unit_price": "454.300",
+            "line_total": "5451.600"
+          },
+          {
+            "description": "Apple USB-C to Lightning Cable 1m",
+            "quantity": 9,
+            "unit_price": "11.700",
+            "line_total": "105.300"
+          },
+          {
+            "description": "Lenovo Tab M11 128GB",
+            "quantity": 9,
+            "unit_price": "111.750",
+            "line_total": "1005.750"
+          },
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 11,
+            "unit_price": "32.850",
+            "line_total": "361.350"
+          },
+          {
+            "description": "Apple iPhone 16 Pro 256GB",
+            "quantity": 11,
+            "unit_price": "710.210",
+            "line_total": "7812.310"
+          },
+          {
+            "description": "Apple MacBook Air 13 M4 16GB/256GB",
+            "quantity": 3,
+            "unit_price": "683.240",
+            "line_total": "2049.720"
+          }
+        ],
+        "subtotal": "18800.385",
+        "tax": "3008.062",
+        "total": "21808.447"
+      }
+    },
+    {
+      "file": "invoice_05.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Dead Sea Computers LLC",
+        "invoice_number": "DSC-26-041",
+        "invoice_date": "2026-02-24",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Anker PowerCore 10000mAh Power Bank",
+            "quantity": 8,
+            "unit_price": "17.600",
+            "line_total": "140.800"
+          },
+          {
+            "description": "Apple USB-C to Lightning Cable 1m",
+            "quantity": 2,
+            "unit_price": "10.500",
+            "line_total": "21.000"
+          },
+          {
+            "description": "Apple iPhone 16 128GB",
+            "quantity": 5,
+            "unit_price": "549.990",
+            "line_total": "2749.950"
+          }
+        ],
+        "subtotal": "2911.750",
+        "tax": "465.880",
+        "total": "3377.630"
+      }
+    },
+    {
+      "file": "invoice_06.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Aqaba Mobile & Accessories",
+        "invoice_number": "AMA7730",
+        "invoice_date": "2026-03-28",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung Galaxy Tab A9+ 64GB",
+            "quantity": 2,
+            "unit_price": "114.480",
+            "line_total": "228.960"
+          }
+        ],
+        "subtotal": "228.960",
+        "tax": "36.634",
+        "total": "265.594"
+      }
+    },
+    {
+      "file": "invoice_07.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Al-Noor Electronics Trading Co.",
+        "invoice_number": "INV-2026-0136",
+        "invoice_date": "2026-03-28",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung 25W Super Fast Charger",
+            "quantity": 11,
+            "unit_price": "10.730",
+            "line_total": "118.030"
+          },
+          {
+            "description": "Dell Inspiron 15 Core i5 16GB/512GB",
+            "quantity": 9,
+            "unit_price": "415.650",
+            "line_total": "3740.850"
+          }
+        ],
+        "subtotal": "3858.880",
+        "tax": "617.421",
+        "total": "4476.301"
+      }
+    },
+    {
+      "file": "invoice_08.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Petra Digital Supplies",
+        "invoice_number": "PDS/26/1217",
+        "invoice_date": "2026-04-01",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple USB-C to Lightning Cable 1m",
+            "quantity": 12,
+            "unit_price": "11.400",
+            "line_total": "136.800"
+          },
+          {
+            "description": "Logitech MX Master 3S Mouse",
+            "quantity": 7,
+            "unit_price": "59.250",
+            "line_total": "414.750"
+          },
+          {
+            "description": "LG 43-inch UHD 4K Smart TV",
+            "quantity": 8,
+            "unit_price": "185.490",
+            "line_total": "1483.920"
+          },
+          {
+            "description": "Apple iPad Air 11-inch M3 128GB",
+            "quantity": 2,
+            "unit_price": "444.360",
+            "line_total": "888.720"
+          },
+          {
+            "description": "Anker PowerCore 10000mAh Power Bank",
+            "quantity": 4,
+            "unit_price": "16.940",
+            "line_total": "67.760"
+          }
+        ],
+        "subtotal": "2991.950",
+        "tax": "478.712",
+        "total": "3470.662"
+      }
+    },
+    {
+      "file": "invoice_09.pdf",
+      "layout": "local",
+      "deliberate_error": "wrong_total",
+      "invoice": {
+        "supplier_name": "Zarqa Tech Wholesale",
+        "invoice_number": "55135",
+        "invoice_date": "2026-04-21",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple iPhone 16 Pro Max 256GB",
+            "quantity": 2,
+            "unit_price": "692.300",
+            "line_total": "1384.600"
+          },
+          {
+            "description": "SanDisk Ultra 128GB microSD Card",
+            "quantity": 4,
+            "unit_price": "8.165",
+            "line_total": "32.660"
+          },
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 1,
+            "unit_price": "32.400",
+            "line_total": "32.400"
+          },
+          {
+            "description": "Samsung Galaxy Tab S10 FE 128GB",
+            "quantity": 2,
+            "unit_price": "287.200",
+            "line_total": "574.400"
+          },
+          {
+            "description": "Xiaomi 65W GaN Charger",
+            "quantity": 5,
+            "unit_price": "14.630",
+            "line_total": "73.150"
+          },
+          {
+            "description": "Apple iPad Pro 11-inch M4 256GB",
+            "quantity": 4,
+            "unit_price": "764.150",
+            "line_total": "3056.600"
+          }
+        ],
+        "subtotal": "5153.810",
+        "tax": "824.610",
+        "total": "6078.420"
+      }
+    },
+    {
+      "file": "invoice_10.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Levant Gadget Distributors",
+        "invoice_number": "LGD-02238",
+        "invoice_date": "2026-04-26",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung Silicone Case for Galaxy S25",
+            "quantity": 7,
+            "unit_price": "12.750",
+            "line_total": "89.250"
+          },
+          {
+            "description": "Microsoft Xbox Series X 1TB",
+            "quantity": 2,
+            "unit_price": "348.840",
+            "line_total": "697.680"
+          },
+          {
+            "description": "Xiaomi Pad 7 128GB",
+            "quantity": 11,
+            "unit_price": "189.070",
+            "line_total": "2079.770"
+          }
+        ],
+        "subtotal": "2866.700",
+        "tax": "458.672",
+        "total": "3325.372"
+      }
+    },
+    {
+      "file": "invoice_11.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Dead Sea Computers LLC",
+        "invoice_number": "DSC-26-065",
+        "invoice_date": "2026-04-30",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "LG 43-inch UHD 4K Smart TV",
+            "quantity": 12,
+            "unit_price": "187.780",
+            "line_total": "2253.360"
+          },
+          {
+            "description": "Samsung 65-inch QLED 4K Smart TV",
+            "quantity": 2,
+            "unit_price": "519.200",
+            "line_total": "1038.400"
+          },
+          {
+            "description": "Sony PlayStation 5 Pro",
+            "quantity": 4,
+            "unit_price": "499.730",
+            "line_total": "1998.920"
+          },
+          {
+            "description": "Samsung Galaxy A56 128GB",
+            "quantity": 9,
+            "unit_price": "212.040",
+            "line_total": "1908.360"
+          },
+          {
+            "description": "Honor Magic7 Lite 256GB",
+            "quantity": 3,
+            "unit_price": "192.360",
+            "line_total": "577.080"
+          },
+          {
+            "description": "Samsung Galaxy A36 128GB",
+            "quantity": 3,
+            "unit_price": "181.770",
+            "line_total": "545.310"
+          }
+        ],
+        "subtotal": "8321.430",
+        "tax": "1331.429",
+        "total": "9652.859"
+      }
+    },
+    {
+      "file": "invoice_12.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Aqaba Mobile & Accessories",
+        "invoice_number": "AMA7746",
+        "invoice_date": "2026-05-01",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Xiaomi Pad 7 128GB",
+            "quantity": 4,
+            "unit_price": "186.480",
+            "line_total": "745.920"
+          },
+          {
+            "description": "Xiaomi Redmi Note 14 Pro 256GB",
+            "quantity": 7,
+            "unit_price": "164.250",
+            "line_total": "1149.750"
+          },
+          {
+            "description": "TCL 50-inch QLED 4K Google TV",
+            "quantity": 8,
+            "unit_price": "220.150",
+            "line_total": "1761.200"
+          },
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 7,
+            "unit_price": "34.200",
+            "line_total": "239.400"
+          },
+          {
+            "description": "Honor Magic7 Lite 256GB",
+            "quantity": 3,
+            "unit_price": "162.590",
+            "line_total": "487.770"
+          },
+          {
+            "description": "Samsung Galaxy A56 128GB",
+            "quantity": 1,
+            "unit_price": "228.780",
+            "line_total": "228.780"
+          },
+          {
+            "description": "Anker PowerCore 10000mAh Power Bank",
+            "quantity": 5,
+            "unit_price": "18.040",
+            "line_total": "90.200"
+          },
+          {
+            "description": "Apple iPhone 16 Pro 256GB",
+            "quantity": 5,
+            "unit_price": "755.160",
+            "line_total": "3775.800"
+          }
+        ],
+        "subtotal": "8478.820",
+        "tax": "1356.611",
+        "total": "9835.431"
+      }
+    },
+    {
+      "file": "invoice_13.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Al-Noor Electronics Trading Co.",
+        "invoice_number": "INV-2026-0168",
+        "invoice_date": "2026-05-03",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Nintendo Switch OLED",
+            "quantity": 1,
+            "unit_price": "223.200",
+            "line_total": "223.200"
+          },
+          {
+            "description": "HP Victus 15 RTX 4050 16GB/512GB",
+            "quantity": 10,
+            "unit_price": "496.290",
+            "line_total": "4962.900"
+          },
+          {
+            "description": "ASUS ROG Strix G16 RTX 4070 16GB/1TB",
+            "quantity": 9,
+            "unit_price": "1189.150",
+            "line_total": "10702.350"
+          },
+          {
+            "description": "Sony WH-1000XM5 Headphones",
+            "quantity": 1,
+            "unit_price": "186.750",
+            "line_total": "186.750"
+          },
+          {
+            "description": "Apple iPad Air 11-inch M3 128GB",
+            "quantity": 3,
+            "unit_price": "380.880",
+            "line_total": "1142.640"
+          },
+          {
+            "description": "Samsung Galaxy A36 128GB",
+            "quantity": 10,
+            "unit_price": "157.680",
+            "line_total": "1576.800"
+          },
+          {
+            "description": "Tempered Glass Screen Protector",
+            "quantity": 11,
+            "unit_price": "3.240",
+            "line_total": "35.640"
+          },
+          {
+            "description": "Anker PowerCore 10000mAh Power Bank",
+            "quantity": 7,
+            "unit_price": "16.940",
+            "line_total": "118.580"
+          },
+          {
+            "description": "Samsung T7 1TB Portable SSD",
+            "quantity": 10,
+            "unit_price": "57.670",
+            "line_total": "576.700"
+          }
+        ],
+        "subtotal": "19525.560",
+        "tax": "3124.090",
+        "total": "22649.650"
+      }
+    },
+    {
+      "file": "invoice_14.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Petra Digital Supplies",
+        "invoice_number": "PDS/26/1228",
+        "invoice_date": "2026-05-09",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung T7 1TB Portable SSD",
+            "quantity": 11,
+            "unit_price": "60.040",
+            "line_total": "660.440"
+          },
+          {
+            "description": "Samsung Galaxy S25 Ultra 512GB",
+            "quantity": 4,
+            "unit_price": "799.200",
+            "line_total": "3196.800"
+          },
+          {
+            "description": "TP-Link Archer AX55 Wi-Fi 6 Router",
+            "quantity": 7,
+            "unit_price": "53.820",
+            "line_total": "376.740"
+          },
+          {
+            "description": "Xiaomi Redmi 14C 128GB",
+            "quantity": 11,
+            "unit_price": "65.860",
+            "line_total": "724.460"
+          },
+          {
+            "description": "LG 55-inch OLED evo C4 4K TV",
+            "quantity": 8,
+            "unit_price": "789.210",
+            "line_total": "6313.680"
+          },
+          {
+            "description": "Tempered Glass Screen Protector",
+            "quantity": 2,
+            "unit_price": "3.600",
+            "line_total": "7.200"
+          },
+          {
+            "description": "Spigen Clear Case for iPhone 16",
+            "quantity": 8,
+            "unit_price": "8.400",
+            "line_total": "67.200"
+          },
+          {
+            "description": "Apple 20W USB-C Power Adapter",
+            "quantity": 2,
+            "unit_price": "13.505",
+            "line_total": "27.010"
+          },
+          {
+            "description": "JBL Charge 5 Bluetooth Speaker",
+            "quantity": 9,
+            "unit_price": "98.040",
+            "line_total": "882.360"
+          },
+          {
+            "description": "Huawei MatePad 11.5 128GB",
+            "quantity": 3,
+            "unit_price": "155.220",
+            "line_total": "465.660"
+          }
+        ],
+        "subtotal": "12721.550",
+        "tax": "2035.448",
+        "total": "14756.998"
+      }
+    },
+    {
+      "file": "invoice_15.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Zarqa Tech Wholesale",
+        "invoice_number": "55140",
+        "invoice_date": "2026-05-20",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Xiaomi Pad 7 128GB",
+            "quantity": 3,
+            "unit_price": "204.610",
+            "line_total": "613.830"
+          },
+          {
+            "description": "Samsung Galaxy Fit3",
+            "quantity": 9,
+            "unit_price": "37.800",
+            "line_total": "340.200"
+          }
+        ],
+        "subtotal": "954.030",
+        "tax": "152.645",
+        "total": "1106.675"
+      }
+    },
+    {
+      "file": "invoice_16.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Levant Gadget Distributors",
+        "invoice_number": "LGD-02273",
+        "invoice_date": "2026-05-22",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple USB-C to Lightning Cable 1m",
+            "quantity": 5,
+            "unit_price": "11.100",
+            "line_total": "55.500"
+          },
+          {
+            "description": "Apple iPhone 16 Pro 256GB",
+            "quantity": 10,
+            "unit_price": "710.210",
+            "line_total": "7102.100"
+          },
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 12,
+            "unit_price": "34.200",
+            "line_total": "410.400"
+          },
+          {
+            "description": "Sony WF-C700N Earbuds",
+            "quantity": 4,
+            "unit_price": "55.200",
+            "line_total": "220.800"
+          },
+          {
+            "description": "Infinix Hot 50 128GB",
+            "quantity": 9,
+            "unit_price": "77.220",
+            "line_total": "694.980"
+          },
+          {
+            "description": "Dell XPS 13 Core Ultra 7 16GB/1TB",
+            "quantity": 5,
+            "unit_price": "1019.150",
+            "line_total": "5095.750"
+          },
+          {
+            "description": "Huawei MatePad 11.5 128GB",
+            "quantity": 2,
+            "unit_price": "141.290",
+            "line_total": "282.580"
+          },
+          {
+            "description": "Apple MacBook Air 13 M4 16GB/256GB",
+            "quantity": 5,
+            "unit_price": "746.170",
+            "line_total": "3730.850"
+          },
+          {
+            "description": "Logitech MX Master 3S Mouse",
+            "quantity": 1,
+            "unit_price": "53.250",
+            "line_total": "53.250"
+          },
+          {
+            "description": "TP-Link Archer AX55 Wi-Fi 6 Router",
+            "quantity": 3,
+            "unit_price": "55.200",
+            "line_total": "165.600"
+          }
+        ],
+        "subtotal": "17811.810",
+        "tax": "2849.890",
+        "total": "20661.700"
+      }
+    },
+    {
+      "file": "invoice_17.pdf",
+      "layout": "modern",
+      "deliberate_error": "wrong_line_math",
+      "invoice": {
+        "supplier_name": "Dead Sea Computers LLC",
+        "invoice_number": "DSC-26-093",
+        "invoice_date": "2026-05-26",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "TCL 50-inch QLED 4K Google TV",
+            "quantity": 2,
+            "unit_price": "181.300",
+            "line_total": "543.900"
+          },
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 12,
+            "unit_price": "32.400",
+            "line_total": "388.800"
+          },
+          {
+            "description": "LG 43-inch UHD 4K Smart TV",
+            "quantity": 9,
+            "unit_price": "169.460",
+            "line_total": "1525.140"
+          }
+        ],
+        "subtotal": "2457.840",
+        "tax": "393.254",
+        "total": "2851.094"
+      }
+    },
+    {
+      "file": "invoice_18.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Aqaba Mobile & Accessories",
+        "invoice_number": "AMA7764",
+        "invoice_date": "2026-06-01",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 11,
+            "unit_price": "34.650",
+            "line_total": "381.150"
+          },
+          {
+            "description": "HP Pavilion 15 Core i5 8GB/512GB",
+            "quantity": 6,
+            "unit_price": "313.170",
+            "line_total": "1879.020"
+          },
+          {
+            "description": "Sony Bravia 65-inch 4K Google TV",
+            "quantity": 10,
+            "unit_price": "746.170",
+            "line_total": "7461.700"
+          },
+          {
+            "description": "Dell Inspiron 15 Core i5 16GB/512GB",
+            "quantity": 4,
+            "unit_price": "361.860",
+            "line_total": "1447.440"
+          },
+          {
+            "description": "Samsung Galaxy S25 Ultra 512GB",
+            "quantity": 3,
+            "unit_price": "749.250",
+            "line_total": "2247.750"
+          },
+          {
+            "description": "JBL Flip 6 Bluetooth Speaker",
+            "quantity": 1,
+            "unit_price": "73.870",
+            "line_total": "73.870"
+          },
+          {
+            "description": "Samsung Galaxy Watch7 44mm",
+            "quantity": 12,
+            "unit_price": "164.250",
+            "line_total": "1971.000"
+          },
+          {
+            "description": "Logitech MX Master 3S Mouse",
+            "quantity": 7,
+            "unit_price": "60.000",
+            "line_total": "420.000"
+          },
+          {
+            "description": "Apple Watch SE 40mm",
+            "quantity": 5,
+            "unit_price": "145.530",
+            "line_total": "727.650"
+          },
+          {
+            "description": "Apple iPad 11-inch 128GB Wi-Fi",
+            "quantity": 12,
+            "unit_price": "239.250",
+            "line_total": "2871.000"
+          }
+        ],
+        "subtotal": "19480.580",
+        "tax": "3116.893",
+        "total": "22597.473"
+      }
+    },
+    {
+      "file": "invoice_19.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Al-Noor Electronics Trading Co.",
+        "invoice_number": "INV-2026-0196",
+        "invoice_date": "2026-06-14",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung Galaxy S25 256GB",
+            "quantity": 4,
+            "unit_price": "499.730",
+            "line_total": "1998.920"
+          },
+          {
+            "description": "Microsoft Xbox Series X 1TB",
+            "quantity": 11,
+            "unit_price": "321.300",
+            "line_total": "3534.300"
+          },
+          {
+            "description": "Apple iPad Pro 11-inch M4 256GB",
+            "quantity": 7,
+            "unit_price": "683.240",
+            "line_total": "4782.680"
+          },
+          {
+            "description": "Acer Aspire 5 Core i5 16GB/512GB",
+            "quantity": 5,
+            "unit_price": "359.200",
+            "line_total": "1796.000"
+          },
+          {
+            "description": "Sony PlayStation 5 Slim Disc Edition",
+            "quantity": 5,
+            "unit_price": "308.880",
+            "line_total": "1544.400"
+          },
+          {
+            "description": "Apple Watch Series 10 42mm",
+            "quantity": 11,
+            "unit_price": "266.490",
+            "line_total": "2931.390"
+          },
+          {
+            "description": "JBL Flip 6 Bluetooth Speaker",
+            "quantity": 11,
+            "unit_price": "72.980",
+            "line_total": "802.780"
+          }
+        ],
+        "subtotal": "17390.470",
+        "tax": "2782.475",
+        "total": "20172.945"
+      }
+    },
+    {
+      "file": "invoice_20.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Petra Digital Supplies",
+        "invoice_number": "PDS/26/1244",
+        "invoice_date": "2026-06-19",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple iPhone 15 128GB",
+            "quantity": 2,
+            "unit_price": "403.990",
+            "line_total": "807.980"
+          },
+          {
+            "description": "Apple MacBook Air 13 M4 16GB/256GB",
+            "quantity": 6,
+            "unit_price": "746.170",
+            "line_total": "4477.020"
+          },
+          {
+            "description": "Huawei MatePad 11.5 128GB",
+            "quantity": 7,
+            "unit_price": "159.200",
+            "line_total": "1114.400"
+          },
+          {
+            "description": "Lenovo Legion 5 RTX 4060 16GB/1TB",
+            "quantity": 7,
+            "unit_price": "765.770",
+            "line_total": "5360.390"
+          },
+          {
+            "description": "Tempered Glass Screen Protector",
+            "quantity": 5,
+            "unit_price": "3.420",
+            "line_total": "17.100"
+          },
+          {
+            "description": "TP-Link Archer AX55 Wi-Fi 6 Router",
+            "quantity": 12,
+            "unit_price": "48.990",
+            "line_total": "587.880"
+          }
+        ],
+        "subtotal": "12364.770",
+        "tax": "1978.363",
+        "total": "14343.133"
+      }
+    },
+    {
+      "file": "invoice_21.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Zarqa Tech Wholesale",
+        "invoice_number": "55163",
+        "invoice_date": "2026-07-04",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple 20W USB-C Power Adapter",
+            "quantity": 6,
+            "unit_price": "14.060",
+            "line_total": "84.360"
+          }
+        ],
+        "subtotal": "84.360",
+        "tax": "13.498",
+        "total": "97.858"
+      }
+    },
+    {
+      "file": "invoice_22.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Levant Gadget Distributors",
+        "invoice_number": "LGD-02293",
+        "invoice_date": "2026-07-09",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Anker Soundcore Life Q30 Headphones",
+            "quantity": 11,
+            "unit_price": "47.200",
+            "line_total": "519.200"
+          },
+          {
+            "description": "TP-Link Archer AX55 Wi-Fi 6 Router",
+            "quantity": 12,
+            "unit_price": "50.370",
+            "line_total": "604.440"
+          }
+        ],
+        "subtotal": "1123.640",
+        "tax": "179.782",
+        "total": "1303.422"
+      }
+    },
+    {
+      "file": "invoice_23.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Dead Sea Computers LLC",
+        "invoice_number": "DSC-26-110",
+        "invoice_date": "2026-07-12",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "JBL Flip 6 Bluetooth Speaker",
+            "quantity": 11,
+            "unit_price": "72.980",
+            "line_total": "802.780"
+          },
+          {
+            "description": "Samsung 65-inch QLED 4K Smart TV",
+            "quantity": 10,
+            "unit_price": "486.750",
+            "line_total": "4867.500"
+          },
+          {
+            "description": "JBL Tune 520BT Headphones",
+            "quantity": 7,
+            "unit_price": "27.650",
+            "line_total": "193.550"
+          },
+          {
+            "description": "Samsung 55-inch Crystal UHD 4K Smart TV",
+            "quantity": 5,
+            "unit_price": "244.300",
+            "line_total": "1221.500"
+          },
+          {
+            "description": "Sony WH-1000XM5 Headphones",
+            "quantity": 4,
+            "unit_price": "196.710",
+            "line_total": "786.840"
+          },
+          {
+            "description": "Anker 20000mAh 65W Power Bank",
+            "quantity": 10,
+            "unit_price": "37.350",
+            "line_total": "373.500"
+          },
+          {
+            "description": "Dell Inspiron 15 Core i5 16GB/512GB",
+            "quantity": 8,
+            "unit_price": "391.200",
+            "line_total": "3129.600"
+          },
+          {
+            "description": "ASUS ROG Strix G16 RTX 4070 16GB/1TB",
+            "quantity": 8,
+            "unit_price": "1175.160",
+            "line_total": "9401.280"
+          },
+          {
+            "description": "LG 55-inch OLED evo C4 4K TV",
+            "quantity": 9,
+            "unit_price": "759.240",
+            "line_total": "6833.160"
+          }
+        ],
+        "subtotal": "27609.710",
+        "tax": "4417.554",
+        "total": "32027.264"
+      }
+    },
+    {
+      "file": "invoice_24.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Aqaba Mobile & Accessories",
+        "invoice_number": "AMA7788",
+        "invoice_date": "2026-07-17",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Xiaomi Redmi 14C 128GB",
+            "quantity": 2,
+            "unit_price": "71.200",
+            "line_total": "142.400"
+          },
+          {
+            "description": "Samsung Galaxy Buds3 Pro",
+            "quantity": 11,
+            "unit_price": "122.430",
+            "line_total": "1346.730"
+          },
+          {
+            "description": "Razer BlackWidow V4 Gaming Keyboard",
+            "quantity": 4,
+            "unit_price": "94.010",
+            "line_total": "376.040"
+          }
+        ],
+        "subtotal": "1865.170",
+        "tax": "298.427",
+        "total": "2163.597"
+      }
+    },
+    {
+      "file": "invoice_25.pdf",
+      "layout": "classic",
+      "deliberate_error": "duplicate_number",
+      "invoice": {
+        "supplier_name": "Al-Noor Electronics Trading Co.",
+        "invoice_number": "INV-2026-0196",
+        "invoice_date": "2026-07-17",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "HP Pavilion 15 Core i5 8GB/512GB",
+            "quantity": 10,
+            "unit_price": "364.650",
+            "line_total": "3646.500"
+          },
+          {
+            "description": "Apple iPhone 15 128GB",
+            "quantity": 8,
+            "unit_price": "409.680",
+            "line_total": "3277.440"
+          },
+          {
+            "description": "Samsung Galaxy S25 Ultra 512GB",
+            "quantity": 11,
+            "unit_price": "829.170",
+            "line_total": "9120.870"
+          },
+          {
+            "description": "Xiaomi Pad 7 128GB",
+            "quantity": 12,
+            "unit_price": "196.840",
+            "line_total": "2362.080"
+          }
+        ],
+        "subtotal": "18406.890",
+        "tax": "2945.102",
+        "total": "21351.992"
+      }
+    },
+    {
+      "file": "invoice_26.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Petra Digital Supplies",
+        "invoice_number": "PDS/26/1279",
+        "invoice_date": "2026-07-28",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Samsung 55-inch Crystal UHD 4K Smart TV",
+            "quantity": 1,
+            "unit_price": "293.160",
+            "line_total": "293.160"
+          },
+          {
+            "description": "Xiaomi Pad 7 128GB",
+            "quantity": 2,
+            "unit_price": "199.430",
+            "line_total": "398.860"
+          },
+          {
+            "description": "HP Pavilion 15 Core i5 8GB/512GB",
+            "quantity": 3,
+            "unit_price": "360.360",
+            "line_total": "1081.080"
+          },
+          {
+            "description": "Apple iPhone 16 128GB",
+            "quantity": 11,
+            "unit_price": "570.360",
+            "line_total": "6273.960"
+          },
+          {
+            "description": "Infinix Hot 50 128GB",
+            "quantity": 8,
+            "unit_price": "79.200",
+            "line_total": "633.600"
+          },
+          {
+            "description": "LG 43-inch UHD 4K Smart TV",
+            "quantity": 9,
+            "unit_price": "190.070",
+            "line_total": "1710.630"
+          },
+          {
+            "description": "Apple iPad Pro 11-inch M4 256GB",
+            "quantity": 3,
+            "unit_price": "755.160",
+            "line_total": "2265.480"
+          },
+          {
+            "description": "Lenovo Legion 5 RTX 4060 16GB/1TB",
+            "quantity": 8,
+            "unit_price": "891.650",
+            "line_total": "7133.200"
+          }
+        ],
+        "subtotal": "19789.970",
+        "tax": "3166.395",
+        "total": "22956.365"
+      }
+    },
+    {
+      "file": "invoice_27.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Zarqa Tech Wholesale",
+        "invoice_number": "55191",
+        "invoice_date": "2026-08-24",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "HP 15.6-inch Laptop Backpack",
+            "quantity": 5,
+            "unit_price": "13.475",
+            "line_total": "67.375"
+          },
+          {
+            "description": "Apple AirPods Pro 2",
+            "quantity": 2,
+            "unit_price": "150.360",
+            "line_total": "300.720"
+          },
+          {
+            "description": "Apple 20W USB-C Power Adapter",
+            "quantity": 4,
+            "unit_price": "14.615",
+            "line_total": "58.460"
+          },
+          {
+            "description": "Nintendo Switch OLED",
+            "quantity": 6,
+            "unit_price": "217.620",
+            "line_total": "1305.720"
+          }
+        ],
+        "subtotal": "1732.275",
+        "tax": "277.164",
+        "total": "2009.439"
+      }
+    },
+    {
+      "file": "invoice_28.pdf",
+      "layout": "classic",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Levant Gadget Distributors",
+        "invoice_number": "LGD-02321",
+        "invoice_date": "2026-08-28",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Xiaomi Redmi 14C 128GB",
+            "quantity": 6,
+            "unit_price": "73.870",
+            "line_total": "443.220"
+          },
+          {
+            "description": "Dell XPS 13 Core Ultra 7 16GB/1TB",
+            "quantity": 7,
+            "unit_price": "1007.160",
+            "line_total": "7050.120"
+          },
+          {
+            "description": "HP Victus 15 RTX 4050 16GB/512GB",
+            "quantity": 4,
+            "unit_price": "496.290",
+            "line_total": "1985.160"
+          },
+          {
+            "description": "Samsung Galaxy Tab S10 FE 128GB",
+            "quantity": 7,
+            "unit_price": "297.970",
+            "line_total": "2085.790"
+          },
+          {
+            "description": "Huawei Watch GT 5 46mm",
+            "quantity": 10,
+            "unit_price": "118.300",
+            "line_total": "1183.000"
+          },
+          {
+            "description": "TP-Link Archer AX55 Wi-Fi 6 Router",
+            "quantity": 8,
+            "unit_price": "56.580",
+            "line_total": "452.640"
+          },
+          {
+            "description": "Apple iPad Air 11-inch M3 128GB",
+            "quantity": 6,
+            "unit_price": "370.300",
+            "line_total": "2221.800"
+          },
+          {
+            "description": "Samsung Galaxy A16 128GB",
+            "quantity": 7,
+            "unit_price": "101.910",
+            "line_total": "713.370"
+          },
+          {
+            "description": "LG 55-inch OLED evo C4 4K TV",
+            "quantity": 9,
+            "unit_price": "829.170",
+            "line_total": "7462.530"
+          }
+        ],
+        "subtotal": "23597.630",
+        "tax": "3775.621",
+        "total": "27373.251"
+      }
+    },
+    {
+      "file": "invoice_29.pdf",
+      "layout": "modern",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Dead Sea Computers LLC",
+        "invoice_number": "DSC-26-130",
+        "invoice_date": "2026-10-04",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "Apple iPad Pro 11-inch M4 256GB",
+            "quantity": 8,
+            "unit_price": "674.250",
+            "line_total": "5394.000"
+          },
+          {
+            "description": "Nintendo Switch OLED",
+            "quantity": 10,
+            "unit_price": "206.460",
+            "line_total": "2064.600"
+          },
+          {
+            "description": "HP 15.6-inch Laptop Backpack",
+            "quantity": 7,
+            "unit_price": "12.250",
+            "line_total": "85.750"
+          },
+          {
+            "description": "Apple AirPods 4",
+            "quantity": 2,
+            "unit_price": "76.300",
+            "line_total": "152.600"
+          },
+          {
+            "description": "Sony Bravia 65-inch 4K Google TV",
+            "quantity": 3,
+            "unit_price": "746.170",
+            "line_total": "2238.510"
+          },
+          {
+            "description": "Xiaomi 65W GaN Charger",
+            "quantity": 3,
+            "unit_price": "15.960",
+            "line_total": "47.880"
+          },
+          {
+            "description": "Apple iPhone 15 128GB",
+            "quantity": 5,
+            "unit_price": "403.990",
+            "line_total": "2019.950"
+          },
+          {
+            "description": "Huawei Watch GT 5 46mm",
+            "quantity": 6,
+            "unit_price": "138.580",
+            "line_total": "831.480"
+          },
+          {
+            "description": "Bose QuietComfort Ultra Earbuds",
+            "quantity": 8,
+            "unit_price": "181.640",
+            "line_total": "1453.120"
+          },
+          {
+            "description": "Samsung 55-inch Crystal UHD 4K Smart TV",
+            "quantity": 6,
+            "unit_price": "279.200",
+            "line_total": "1675.200"
+          }
+        ],
+        "subtotal": "15963.090",
+        "tax": "2554.094",
+        "total": "18517.184"
+      }
+    },
+    {
+      "file": "invoice_30.pdf",
+      "layout": "local",
+      "deliberate_error": null,
+      "invoice": {
+        "supplier_name": "Aqaba Mobile & Accessories",
+        "invoice_number": "AMA7819",
+        "invoice_date": "2026-10-16",
+        "currency": "JOD",
+        "line_items": [
+          {
+            "description": "LG 55-inch OLED evo C4 4K TV",
+            "quantity": 6,
+            "unit_price": "709.290",
+            "line_total": "4255.740"
+          },
+          {
+            "description": "Lenovo Tab M11 128GB",
+            "quantity": 11,
+            "unit_price": "114.730",
+            "line_total": "1262.030"
+          },
+          {
+            "description": "Xiaomi Redmi 14C 128GB",
+            "quantity": 11,
+            "unit_price": "64.080",
+            "line_total": "704.880"
+          },
+          {
+            "description": "Microsoft Xbox Series X 1TB",
+            "quantity": 1,
+            "unit_price": "325.890",
+            "line_total": "325.890"
+          },
+          {
+            "description": "Apple iPhone 16 Pro Max 256GB",
+            "quantity": 4,
+            "unit_price": "761.530",
+            "line_total": "3046.120"
+          }
+        ],
+        "subtotal": "9594.660",
+        "tax": "1535.146",
+        "total": "11129.806"
+      }
+    }
+  ]
+}

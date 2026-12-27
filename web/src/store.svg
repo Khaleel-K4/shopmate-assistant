@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 550" fill="none" stroke-linejoin="round">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#cbd6ff"/><stop offset=".65" stop-color="#fffffb"/></linearGradient>
+ <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#729af8"/><stop offset="1" stop-color="#193cc0"/></linearGradient>
+ <linearGradient id="blue" x2=".35" y2="1"><stop stop-color="#6788ff"/><stop offset="1" stop-color="#2144e7"/></linearGradient>
+ <linearGradient id="tree" x2=".9" y2=".4"><stop stop-color="#72d8a8"/><stop offset="1" stop-color="#129877"/></linearGradient>
+ <g id="stripe">
+  <path fill="#fcfdff" d="M0 0h30v42H0z"/>
+  <path fill="url(#blue)" d="M15 0h15v42H15z"/>
+ </g>
+ <g id="scallop">
+  <path fill="#edf0ff" d="M0 0h30v12a15 15 0 0 1-30 0z"/>
+  <path fill="#2440cc" d="M30 0h30v12a15 15 0 0 1-30 0z"/>
+ </g>
+ <g id="box">
+ <path d="M0 12 24 0l24 12-24 12z" fill="#ffdb91"/>
+ <path d="M0 12 24 24v24L0 36z" fill="#ffaf45"/>
+ <path d="m24 24 24-12v24L24 48z" fill="#e77c2a"/>
+ <path d="M10 7 16 4l24 12v10l-6 3V19z" fill="#fff1c5"/>
+ <path stroke="#a94d27" stroke-width="2" d="m5 31 9 4"/>
+ </g>
+ <g id="treepot">
+ <ellipse cy="6" rx="30" ry="11" fill="#465cc8" opacity=".22"/>
+ <path d="M-19-26h38L15 1q-15 11-30 0Z" fill="#f7f8ff"/>
+ <path d="M0-26h19L15 1Q9 5 0 5Z" fill="#c0cdf9"/>
+ <ellipse cy="-26" rx="19" ry="7" fill="#7d92df"/>
+ <path d="M0-26v-29" stroke="#88512c" stroke-width="5"/>
+ <path d="M0-124c-14 0-30 46-30 66 0 27 60 27 60 0 0-20-16-66-30-66" fill="url(#tree)"/>
+ <path d="M-12-64q-1-20 9-45" stroke="#aaf1c5" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <path id="glint" d="M0-15Q1-1 12 0 1 1 0 15-1 1-12 0-1-1 0-15" fill="#395bf4"/>
+ <g id="sign"><path d="M0 8 16 0l16 8-8 4-8-4-8 4zM0 11l16 8 16-8v12l-16 8-16-8z" fill="white"/><path stroke="#3151ed" stroke-width="2.4" d="m8 21 8 4 8-4"/></g>
+</defs>
+<circle cx="332" cy="265" r="226" fill="#d9e3ff"/>
+<circle cx="451" cy="121" r="64" fill="#ffce79"/>
+<path fill="white" d="M370 131q9-16 24-10 10-28 38-18 12 4 15 20 12-5 22 8Z M81 127q10-18 24-12 6-15 23-13 9-27 36-20 19 5 19 27 23-3 34 18z"/>
+<g stroke="#b5c7ff" stroke-width="1.4" opacity=".7"><path d="m19 350 305 151 279-139M32 375l292 147 269-135M150 443l-64 32m391-39 67 33"/></g>
+<path d="m61 352 231-116 284 142-231 116z" fill="#b4c7ff"/>
+<path d="M60 336v16l285 142 220-110v-16" fill="#90a8fb"/>
+<path d="m60 336 220-110 285 142-220 110z" fill="#f4f6ff"/>
+<path d="m345 478 220-110v16L345 494z" fill="#6084eb"/>
+<path fill="#d3dcfa" d="m99 343 251 124 189-94-252-126z"/>
+<path d="m93 150 250 125v178L93 328z" fill="url(#wall)"/>
+<path d="m343 275 173-86v178l-173 86z" fill="#aec3ff"/>
+<path d="m343 273 173-86v33l-173 86z" fill="#819ff3"/>
+<g transform="matrix(1 .5 0 1 93 150)">
+ <rect y="164" width="250" height="14" fill="#5b78dc"/>
+ <rect x="17" y="63" width="79" height="115" fill="#2135a0"/>
+ <rect x="23" y="67" width="67" height="107" fill="url(#glass)"/>
+ <path d="M25 108 63 68h16l-54 58zm0 28 65-67v7l-65 67Z" fill="#a6cfff" opacity=".5"/>
+ <path stroke="white" stroke-width="5" stroke-linecap="round" d="M78 114v19"/>
+ <rect x="111" y="64" width="123" height="84" rx="3" fill="#233b9e"/>
+ <rect x="116" y="69" width="113" height="74" fill="url(#glass)"/>
+ <path d="M116 112 159 69h29l-72 72zm17 31 74-74h8l-74 74z" fill="#a9ddff" opacity=".45"/>
+ <path d="M116 136h113v7H116z" fill="#f6d4b8"/>
+ <path d="M139 118v-7a8 8 0 0 1 16 0v7" stroke="#ffdc93" stroke-width="3"/>
+ <path d="M132 115h29l3 21h-35z" fill="#ffb550"/>
+ <path d="M193 111v-7a8 8 0 0 1 16 0v7" stroke="white" stroke-width="3"/>
+ <path d="M185 109h32l2 27h-36z" fill="white"/>
+ <path d="M174 69v75" stroke="#2d50bb" stroke-width="5"/>
+ <path d="M104 146h136v8H104z" fill="#9cb1ff"/>
+ <path d="M0 22h250v62q-14 12-29 0-15 12-30 0-15 12-30 0-15 12-30 0-15 12-30 0-15 12-30 0-15 12-30 0-15 12-41 0z" fill="#12258e" opacity=".17"/>
+</g>
+<path d="m110 336-19 10 79 40 19-10z" fill="#e1e7ff"/><path d="m91 346 79 40v6l-79-40Z" fill="#92a6e3"/><path d="m170 386 19-10v6l-19 10Z" fill="#627dd5"/>
+<g transform="matrix(1 -.5 0 1 343 275)">
+ <path fill="#4865cb" d="M0 164h173v14H0z"/>
+ <rect x="33" y="46" width="104" height="90" rx="4" fill="#2945b1"/>
+ <rect x="40" y="52" width="92" height="78" rx="2" fill="url(#glass)"/>
+ <path d="M40 104 92 52h24l-76 76zm25 26 67-67v8l-59 59Z" fill="#c1e2ff" opacity=".42"/>
+ <path d="M85 50v81" stroke="#3457c5" stroke-width="6"/>
+ <path d="M27 134h115v7H27z" fill="#f8faff"/>
+ <path d="M27 141h115v6H27z" fill="#7690e4"/>
+</g>
+<path d="M349 286v27l-40 32v-27Z" fill="#1d37ae"/>
+<g transform="matrix(1 .5 -1 .82 109 166) scale(1 .95)">
+ <use href="#stripe" x="0"/><use href="#stripe" x="30"/><use href="#stripe" x="60"/><use href="#stripe" x="90"/><use href="#stripe" x="120"/><use href="#stripe" x="150"/><use href="#stripe" x="180"/><use href="#stripe" x="210"/>
+</g>
+<g transform="matrix(1 .5 0 1 69 198.5) scale(.5 1)">
+ <use href="#scallop"/><use href="#scallop" x="60"/><use href="#scallop" x="120"/><use href="#scallop" x="180"/><use href="#scallop" x="240"/><use href="#scallop" x="300"/><use href="#scallop" x="360"/><use href="#scallop" x="420"/>
+</g>
+<path d="M83 141 267 49l259 130-184 92z" fill="#fbfcff"/>
+<path d="M103 141 267 59l239 120-164 82z" fill="#bacbff"/>
+<path d="M103 141 267 59v11l-153 77z" fill="#819ff3"/>
+<path d="m267 59 239 120-11 5L267 70Z" fill="#a3b8f3"/>
+<path d="M83 141v18l259 130v-18z" fill="#3154e6"/>
+<path d="m342 271 184-92v18l-184 92z" fill="#1535ac"/>
+<g transform="matrix(1 .5 0 1 155 115)">
+ <path fill="#172f96" d="M1 47V1l10-10h116V38l-10 9z"/>
+ <rect width="117" height="47" rx="5" fill="#3152ed"/>
+ <rect x="5" y="5" width="107" height="37" rx="3" stroke="#92b1ff"/>
+ <use href="#sign" x="42" y="8"/>
+</g>
+<use href="#treepot" transform="translate(66 327) scale(.87)"/>
+<use href="#treepot" transform="translate(527 358) scale(1.15)"/>
+<use href="#box" transform="translate(375 388) scale(1.24)"/>
+<use href="#box" transform="translate(381 368) scale(.96)"/>
+<use href="#box" transform="translate(428 396) scale(.82)"/>
+<use href="#glint" x="77" y="172"/><use href="#glint" x="549" y="212"/><use href="#glint" transform="translate(562 188) scale(.54)"/>
+<use href="#glint" transform="translate(216 51) scale(.58)"/>
+</svg>

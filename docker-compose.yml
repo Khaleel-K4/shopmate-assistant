@@ -1,0 +1,24 @@
+# A local Postgres + pgvector for machines with Docker: the same image and versions as CI
+# and the Supabase dev database (Postgres 17, pgvector 0.8.2).
+#
+#   docker compose up -d
+#   then in .env:  DATABASE_URL=postgresql://postgres:local-dev-password@localhost:5432/postgres
+#   uv run python scripts/migrate.py ; uv run python scripts/seed.py
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_PASSWORD: local-dev-password # a local throwaway, never a real password
+    ports:
+      # Only reachable from this machine, not from the rest of the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - shopmate-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  shopmate-pgdata:

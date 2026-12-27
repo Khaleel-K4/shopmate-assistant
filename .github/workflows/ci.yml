@@ -1,0 +1,210 @@
+# CI: lint + unit tests, integration tests against a real Postgres + pgvector, and the
+# Docker image (build and startup checks).
+#
+# Four jobs run in parallel, including the React build and browser tests.
+# Not run here, on purpose:
+#   -m llm    calls the real Gemini API: would spend free-tier quota on every push and
+#             need the real key as a GitHub secret.
+#   -m model  downloads the ~470 MB embedding model: it tests the model, not our code.
+#
+# Actions are pinned to a full commit SHA (a tag can be moved to other code; a SHA can't),
+# with the version in a comment.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only token: CI never needs to write to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older, now pointless run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Throwaway values that only exist inside this CI run: no GitHub secrets are needed.
+# The settings require them; the unit tests never call Gemini or a database.
+env:
+  GEMINI_API_KEY: ci-dummy-key-never-used
+  JWT_SECRET_KEY: ci-only-jwt-key-not-a-secret-0123456789
+  DATABASE_URL: postgresql://postgres:ci-postgres-password@localhost:5432/postgres
+  ANALYTICS_DB_PASSWORD: ciAnalyticsPassword0123
+  ANALYTICS_DATABASE_URL: postgresql://shopmate_analytics:ciAnalyticsPassword0123@localhost:5432/postgres
+  # Langfuse keys are not set, so tracing is off (and tests force it off anyway).
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  lint-and-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.6" # matches the Dockerfile
+          enable-cache: true
+
+      # --locked: fail if uv.lock doesn't match pyproject.toml (a forgotten lock update).
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      - name: Unit tests
+        run: uv run pytest
+
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      # The same versions as the Supabase dev database: Postgres 17, pgvector 0.8.2.
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg17
+        env:
+          POSTGRES_PASSWORD: ci-postgres-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.6"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Check docker-compose.yml
+        run: docker compose config --quiet
+
+      # Tables, views, the checkpointer tables and the analytics role's login.
+      - name: Migrate the database
+        run: uv run python scripts/migrate.py
+
+      - name: Seed the fake store data and demo logins
+        run: uv run python scripts/seed.py
+
+      - name: Integration tests
+        run: uv run pytest -m integration
+
+  docker-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # Written into fake secret files before the build; must appear NOWHERE in the image.
+      FAKE_SECRET: fake-secret-that-must-never-reach-the-image
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Check the root allow-list and exclusions inside directories copied into the image.
+      - name: Plant fake secret files
+        run: |
+          echo "GEMINI_API_KEY=$FAKE_SECRET" > .env
+          echo "GEMINI_API_KEY=$FAKE_SECRET" > src/shopmate/.env
+          for file in src/shopmate/app.env ui/secrets.toml ui/demo.pem src/backup.sql.gz ui/debug.log; do
+            echo "$FAKE_SECRET" > "$file"
+          done
+          echo "gemini_api_key = \"$FAKE_SECRET\"" > .streamlit/secrets.toml
+
+      - name: Build the image
+        run: docker build --tag shopmate:ci .
+
+      # Validate the Caddyfile with the same Caddy image pinned in Compose.
+      - name: Check the AWS deploy files
+        run: |
+          sudo install -d /etc/shopmate
+          sudo cp deploy/aws/app.env.example /etc/shopmate/app.env
+          compose="docker compose -f deploy/aws/compose.yml --env-file deploy/aws/app.env.example"
+          $compose config --quiet
+          caddy_image=$($compose config --images | grep '^caddy:')
+          docker run --rm --env APP_DOMAIN=shopmate.example.com \
+            --volume "$PWD/deploy/aws/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            "$caddy_image" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          bash -n deploy/aws/setup_server.sh
+          bash -n deploy/aws/update.sh
+
+      - name: Check that no fake secret got into the image
+        run: |
+          status=0
+          docker run --rm shopmate:ci grep -rl --fixed-strings "$FAKE_SECRET" /app || status=$?
+          # grep's exit code: 0 = found (bad), 1 = not found (good), 2 = error (the check failed).
+          if [ "$status" -ne 1 ]; then
+            echo "A fake secret is inside the image, or the search failed (grep exit $status)." >&2
+            exit 1
+          fi
+
+      # --network none: no internet at all. If the app still starts, the embedding model
+      # really is inside the image and nothing is downloaded at startup. The throwaway
+      # values come from the workflow's env; startup touches neither Gemini nor the DB.
+      - name: Start the container with no network
+        run: >-
+          docker run --detach --name shopmate --network none
+          --env GEMINI_API_KEY --env JWT_SECRET_KEY --env DATABASE_URL
+          shopmate:ci
+
+      - name: Check that the API and the UI both answer
+        env:
+          CHECK: |
+            import urllib.request
+            urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=2)
+            urllib.request.urlopen("http://127.0.0.1:7860/_stcore/health", timeout=2)
+        run: |
+          for _ in $(seq 1 60); do
+            if [ "$(docker inspect --format '{{.State.Running}}' shopmate)" != "true" ]; then
+              echo "The container stopped (see its logs below)." >&2
+              exit 1
+            fi
+            if docker exec shopmate python -c "$CHECK" 2>/dev/null; then
+              echo "API (internal port 8000) and UI (port 7860) are up."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "The container did not become healthy within 2 minutes." >&2
+          exit 1
+
+      - name: Check that the app does not run as root
+        run: test "$(docker exec shopmate id -u)" = "1000"
+
+      - name: Show the container's logs
+        if: always()
+        run: docker logs shopmate || true

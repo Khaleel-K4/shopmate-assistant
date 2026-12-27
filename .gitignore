@@ -1,0 +1,60 @@
+# --- Secrets: never commit these ---
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_ed25519
+.aws/
+.ssh/
+*.log
+*.dump
+*.sql.gz
+*.sqlite*
+*.bak
+.envrc.local
+.npmrc
+*.jks
+*.keystore
+*.kdbx
+*.har
+*.tfstate
+*.tfstate.*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environment (uv recreates it from uv.lock) ---
+.venv/
+
+# --- Tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Runtime files the app creates (not source code) ---
+uploads/
+evals/.cache/
+models/
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+/.claude/
+/CLAUDE.md
+/.codex/
+Thumbs.db
+.DS_Store

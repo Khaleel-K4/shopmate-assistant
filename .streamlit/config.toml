@@ -1,0 +1,63 @@
+# Streamlit settings, read when `streamlit run` is started from the repository root.
+# Theme changes need a restart of `streamlit run` to show.
+
+[server]
+# Don't wait for the "enter your email" prompt or open a browser tab by itself:
+# needed in Docker / Hugging Face Spaces, and harmless locally.
+headless = true
+# Biggest file the upload widget accepts, in MB. Matches the API's limit for invoice
+# PDFs (MAX_UPLOAD_BYTES in src/shopmate/api/staff.py), so the widget doesn't promise
+# 200 MB that the API would then refuse.
+maxUploadSize = 5
+
+[browser]
+# Don't send anonymous usage statistics to Streamlit.
+gatherUsageStats = false
+
+# --- Sunset theme -----------------------------------------------------------------------
+# Warm coral and amber, deep plum text. [theme] holds what both modes share; [theme.light]
+# and [theme.dark] hold the colours, so the viewer's light/dark choice (Streamlit's
+# Settings menu, or the system setting) gets its own readable palette.
+# The page's extra touches (banner, cards, chips) are in ui/style.py.
+
+[theme]
+# Rubik has Latin AND Arabic letters, so English and Arabic text match. The visitor's
+# browser loads it from Google Fonts (docs/security.md, "Fonts"); if that fails, the
+# browser's own sans-serif font is used.
+font = "Rubik:https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap, sans-serif"
+baseRadius = "0.75rem"
+# Round "pill" buttons.
+buttonRadius = "full"
+showWidgetBorder = true
+
+[theme.light]
+# White text on this coral has a 5:1 contrast (WCAG AA needs 4.5:1).
+primaryColor = "#C8402A"
+backgroundColor = "#FFF8F1"
+secondaryBackgroundColor = "#FCEADC"
+textColor = "#2B1B2E"
+borderColor = "#EDC9B4"
+linkColor = "#A8341F"
+codeBackgroundColor = "#FBE6D6"
+dataframeHeaderBackgroundColor = "#FCEADC"
+# Chart colours: the first one is used for our one-series bar and line charts.
+chartCategoricalColors = ["#C8402A", "#E8962E", "#6B3A75", "#2A9D8F", "#D45087", "#3D6FB6"]
+
+[theme.dark]
+# Same coral for buttons (white text stays readable); lighter coral for links on the
+# dark background.
+primaryColor = "#D2492F"
+backgroundColor = "#1C1420"
+secondaryBackgroundColor = "#2B2031"
+textColor = "#F8EDE5"
+borderColor = "#4A3650"
+linkColor = "#FF9C7E"
+codeBackgroundColor = "#2B2031"
+dataframeHeaderBackgroundColor = "#33263A"
+chartCategoricalColors = ["#FF7F5C", "#F2B04A", "#C08BD0", "#4CC2B2", "#F07AA8", "#7FA6E8"]
+
+[theme.light.sidebar]
+backgroundColor = "#FCE3D1"
+
+[theme.dark.sidebar]
+backgroundColor = "#251A2A"

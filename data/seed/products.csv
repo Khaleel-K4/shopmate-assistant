@@ -1,0 +1,83 @@
+sku,name,category,price_jod
+PH-001,Apple iPhone 16 128GB,phones,679.000
+PH-002,Apple iPhone 16 Pro 256GB,phones,899.000
+PH-003,Apple iPhone 16 Pro Max 256GB,phones,989.000
+PH-004,Apple iPhone 15 128GB,phones,569.000
+PH-005,Samsung Galaxy S25 256GB,phones,649.000
+PH-006,Samsung Galaxy S25 Ultra 512GB,phones,999.000
+PH-007,Samsung Galaxy A56 128GB,phones,279.000
+PH-008,Samsung Galaxy A36 128GB,phones,219.000
+PH-009,Samsung Galaxy A16 128GB,phones,129.000
+PH-010,Xiaomi Redmi Note 14 Pro 256GB,phones,219.000
+PH-011,Xiaomi Redmi 14C 128GB,phones,89.000
+PH-012,Google Pixel 9 128GB,phones,559.000
+PH-013,Honor Magic7 Lite 256GB,phones,229.000
+PH-014,Infinix Hot 50 128GB,phones,99.000
+LP-001,Apple MacBook Air 13 M4 16GB/256GB,laptops,899.000
+LP-002,Apple MacBook Pro 14 M4 16GB/512GB,laptops,1349.000
+LP-003,Dell Inspiron 15 Core i5 16GB/512GB,laptops,489.000
+LP-004,Dell XPS 13 Core Ultra 7 16GB/1TB,laptops,1199.000
+LP-005,HP Pavilion 15 Core i5 8GB/512GB,laptops,429.000
+LP-006,HP Victus 15 RTX 4050 16GB/512GB,laptops,699.000
+LP-007,Lenovo IdeaPad Slim 3 Ryzen 5 8GB/512GB,laptops,379.000
+LP-008,Lenovo ThinkPad E14 Core i7 16GB/512GB,laptops,749.000
+LP-009,Lenovo Legion 5 RTX 4060 16GB/1TB,laptops,1049.000
+LP-010,ASUS VivoBook 15 Core i3 8GB/256GB,laptops,299.000
+LP-011,ASUS ROG Strix G16 RTX 4070 16GB/1TB,laptops,1399.000
+LP-012,Acer Aspire 5 Core i5 16GB/512GB,laptops,449.000
+TB-001,Apple iPad 11-inch 128GB Wi-Fi,tablets,319.000
+TB-002,Apple iPad Air 11-inch M3 128GB,tablets,529.000
+TB-003,Apple iPad Pro 11-inch M4 256GB,tablets,899.000
+TB-004,Samsung Galaxy Tab S10 FE 128GB,tablets,359.000
+TB-005,Samsung Galaxy Tab A9+ 64GB,tablets,159.000
+TB-006,Xiaomi Pad 7 128GB,tablets,259.000
+TB-007,Lenovo Tab M11 128GB,tablets,149.000
+TB-008,Huawei MatePad 11.5 128GB,tablets,199.000
+AU-001,Apple AirPods 4,audio,109.000
+AU-002,Apple AirPods Pro 2,audio,179.000
+AU-003,Samsung Galaxy Buds3 Pro,audio,159.000
+AU-004,Sony WH-1000XM5 Headphones,audio,249.000
+AU-005,Sony WF-C700N Earbuds,audio,69.000
+AU-006,JBL Flip 6 Bluetooth Speaker,audio,89.000
+AU-007,JBL Charge 5 Bluetooth Speaker,audio,129.000
+AU-008,JBL Tune 520BT Headphones,audio,35.000
+AU-009,Anker Soundcore Life Q30 Headphones,audio,59.000
+AU-010,Bose QuietComfort Ultra Earbuds,audio,239.000
+WR-001,Apple Watch Series 10 42mm,wearables,329.000
+WR-002,Apple Watch SE 40mm,wearables,189.000
+WR-003,Samsung Galaxy Watch7 44mm,wearables,219.000
+WR-004,Samsung Galaxy Fit3,wearables,45.000
+WR-005,Xiaomi Smart Band 9,wearables,29.500
+WR-006,Huawei Watch GT 5 46mm,wearables,169.000
+WR-007,Garmin Forerunner 165,wearables,199.000
+TV-001,Samsung 55-inch Crystal UHD 4K Smart TV,tvs,349.000
+TV-002,Samsung 65-inch QLED 4K Smart TV,tvs,649.000
+TV-003,LG 55-inch OLED evo C4 4K TV,tvs,999.000
+TV-004,LG 43-inch UHD 4K Smart TV,tvs,229.000
+TV-005,Sony Bravia 65-inch 4K Google TV,tvs,899.000
+TV-006,TCL 50-inch QLED 4K Google TV,tvs,259.000
+TV-007,Hisense 32-inch HD Smart TV,tvs,109.000
+GM-001,Sony PlayStation 5 Slim Disc Edition,gaming,429.000
+GM-002,Sony PlayStation 5 Pro,gaming,649.000
+GM-003,Microsoft Xbox Series X 1TB,gaming,459.000
+GM-004,Microsoft Xbox Series S 512GB,gaming,269.000
+GM-005,Nintendo Switch OLED,gaming,279.000
+GM-006,Sony DualSense Wireless Controller,gaming,55.000
+GM-007,Logitech G502 HERO Gaming Mouse,gaming,39.000
+GM-008,Razer BlackWidow V4 Gaming Keyboard,gaming,119.000
+AC-001,Apple 20W USB-C Power Adapter,accessories,18.500
+AC-002,Apple USB-C to Lightning Cable 1m,accessories,15.000
+AC-003,Samsung 25W Super Fast Charger,accessories,14.500
+AC-004,Anker PowerCore 10000mAh Power Bank,accessories,22.000
+AC-005,Anker 20000mAh 65W Power Bank,accessories,45.000
+AC-006,Baseus USB-C Cable 2m,accessories,6.500
+AC-007,Spigen Clear Case for iPhone 16,accessories,12.000
+AC-008,Samsung Silicone Case for Galaxy S25,accessories,15.000
+AC-009,Tempered Glass Screen Protector,accessories,4.500
+AC-010,SanDisk Ultra 128GB microSD Card,accessories,11.500
+AC-011,Samsung T7 1TB Portable SSD,accessories,79.000
+AC-012,Logitech MX Master 3S Mouse,accessories,75.000
+AC-013,Logitech K380 Bluetooth Keyboard,accessories,29.000
+AC-014,TP-Link Archer AX55 Wi-Fi 6 Router,accessories,69.000
+AC-015,Xiaomi 65W GaN Charger,accessories,19.000
+AC-016,HP 15.6-inch Laptop Backpack,accessories,17.500

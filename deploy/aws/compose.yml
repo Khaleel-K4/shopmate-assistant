@@ -1,0 +1,69 @@
+# ShopMate on one AWS EC2 server (step 6.5): the app, and Caddy in front of it for HTTPS.
+#
+# Started by update.sh, which passes the secrets file to Compose:
+#     sudo docker compose --env-file /etc/shopmate/app.env up -d --build
+#
+#   Internet -> :443 Caddy (HTTPS) -> app:7860 (Streamlit, which calls the API inside the
+#   same container on 127.0.0.1:8000; see scripts/start.sh)
+#
+# Only Caddy publishes ports on the server. The app's port 7860 is reachable only on the
+# private network Docker creates for these two containers, never from the internet.
+
+name: shopmate
+
+services:
+  app:
+    # The same Dockerfile that CI builds and smoke-tests, from the repository root.
+    build:
+      context: ../..
+    image: shopmate-app:local
+    # Secrets live only on the server, in a file only root can read (setup_server.sh).
+    env_file: /etc/shopmate/app.env
+    # Both FastAPI and Streamlit run in this container. Override any local setting.
+    environment:
+      SHOPMATE_INVOICE_MODE: samples
+    restart: unless-stopped
+    # Shown by `docker compose ps` (healthy / unhealthy). A crash already restarts the
+    # container: scripts/start.sh stops it when the API or the UI stops.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/_stcore/health', timeout=5)
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+    logging:
+      driver: json-file
+      # Docker keeps container logs forever by default; this caps them at 3 x 10 MB.
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports:
+      - "80:80" # Let's Encrypt checks the domain over plain HTTP; Caddy then redirects to HTTPS
+      - "443:443"
+    environment:
+      # The site's name, from /etc/shopmate/app.env (e.g. shopmate-ai.duckdns.org).
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN in /etc/shopmate/app.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates survive restarts (Let's Encrypt limits how often you may ask for one).
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

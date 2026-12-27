@@ -1,0 +1,71 @@
+[project]
+name = "shopmate"
+version = "0.1.0"
+description = "Arabic and English AI assistant for retail support, invoice extraction and text-to-SQL analytics."
+authors = [{ name = "Khaleel Atawneh" }]
+requires-python = ">=3.12"
+dependencies = [
+    "argon2-cffi>=25.1.0",
+    "fastapi>=0.162.0",
+    "httpx>=0.28.1",
+    "langchain-google-genai>=4.4.3",
+    "langchain-groq>=1.2.1",
+    "langfuse>=5.2.0",
+    "langgraph>=1.2.20",
+    "langgraph-checkpoint-postgres>=3.2.0",
+    "psycopg[binary]>=3.3.8",
+    "pydantic-settings>=2.16.2",
+    "pyjwt>=2.15.1",
+    "pypdf>=7.2.0",
+    "python-multipart>=0.0.33",
+    "sentence-transformers>=6.2.0",
+    "sqlglot>=30.31.0",
+    "streamlit>=1.66.1",
+    "torch>=2.15.0",
+    "uvicorn>=0.54.0",
+]
+
+# PyTorch (needed by sentence-transformers) comes from PyTorch's CPU-only index.
+# The default PyPI build for Linux bundles NVIDIA CUDA libraries (~2-3 GB) that a CPU
+# server never uses; the CPU build is ~200 MB, which keeps the Docker image small.
+# `explicit = true`: only torch is looked up there, every other package comes from PyPI.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    # Only writes the fake invoice PDFs (scripts/generate_invoices.py + tests).
+    # The app reads PDFs (pypdf) but never creates them, so it stays out of production.
+    "fpdf2>=2.9.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: real errors (pycodestyle, pyflakes)   I: import order
+# B: common bugs (bugbear)   UP: modern Python syntax   SIM: simpler code
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Plain `uv run pytest` stays free and offline: tests that need the real DB or the
+# real LLM only run when asked for, e.g. `uv run pytest -m integration`.
+addopts = "--strict-markers -m 'not integration and not llm and not model'"
+markers = [
+    "integration: needs a real database (opt-in)",
+    "llm: calls the real LLM API and uses free-tier quota (opt-in)",
+    "model: loads the real embedding model; downloads ~470 MB on first run (opt-in)",
+]

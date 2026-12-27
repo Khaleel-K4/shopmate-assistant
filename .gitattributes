@@ -1,0 +1,10 @@
+# Store text files with LF line endings in the repo, so shell scripts and
+# Dockerfiles work on Linux (CI and AWS) even when edited on Windows.
+* text=auto eol=lf
+
+# Binary files: never touch line endings
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

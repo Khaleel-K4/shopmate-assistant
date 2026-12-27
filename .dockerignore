@@ -1,0 +1,31 @@
+# What `docker build` may see: nothing, except the files the image needs.
+# An allow-list instead of a block-list: a secret or big file added to the repo later
+# stays out of the image without anyone having to remember to list it here.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!src
+!ui
+!.streamlit/config.toml
+!scripts/start.sh
+
+# Never these, even inside the folders allowed above (e.g. a stray src/.env).
+**/.env*
+**/*.env
+**/secrets.toml
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.ppk
+**/id_rsa
+**/id_ed25519
+**/.aws
+**/.ssh
+**/*.log
+**/*.dump
+**/*.sql.gz
+**/*.sqlite*
+**/*.bak
+**/__pycache__
