@@ -7,7 +7,16 @@
 # (src/shopmate/visitor_ip.py).
 
 {$APP_DOMAIN} {
-	reverse_proxy app:7860
+	# Keep the old uptime probe working while both repositories exist.
+	@legacy path /_stcore/health
+	rewrite @legacy /api/health
+	request_body {
+		max_size 6MB
+	}
+	reverse_proxy app:7860 {
+		header_up -X-Visitor-IP
+		header_up X-Forwarded-For {remote_host}
+	}
 
 	header {
 		# Browsers must use HTTPS for this site for a year, even if someone types http://.

@@ -6,6 +6,13 @@
 !uv.lock
 !.python-version
 !src
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+!web/index.html
+!web/vite.config.ts
+!web/src
+!data/policies/*.md
 !ui
 !.streamlit/config.toml
 !scripts/start.sh

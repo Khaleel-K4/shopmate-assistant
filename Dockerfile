@@ -1,9 +1,12 @@
-# ShopMate AI: ONE image that runs the FastAPI backend (internal) and the Streamlit UI
-# (port 7860; on AWS, Caddy in front of it adds HTTPS). scripts/start.sh starts both.
-#
-# Built by GitHub Actions (CI) and on the AWS server (deploy/aws).
-# Base images are pinned to an exact version AND its digest (like the CI actions): a tag
-# can be moved to other content, a digest can't, so this file always builds on the same base.
+# Build the public React bundle without runtime credentials.
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS frontend
+WORKDIR /build/web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+COPY data/policies/ ../data/policies/
+COPY ui/samples/ ../ui/samples/
+RUN npm run build
 
 FROM python:3.12.16-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
 
@@ -51,6 +54,7 @@ ENV HF_HUB_OFFLINE=1
 #    link back to src/), then the UI, its settings and the start script.
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
+COPY --from=frontend /build/web/dist ./public
 COPY ui ./ui
 COPY .streamlit/config.toml ./.streamlit/config.toml
 COPY scripts/start.sh ./scripts/start.sh

@@ -22,6 +22,7 @@ services:
     # Both FastAPI and Streamlit run in this container. Override any local setting.
     environment:
       SHOPMATE_INVOICE_MODE: samples
+      SHOPMATE_UI: react
     restart: unless-stopped
     # Shown by `docker compose ps` (healthy / unhealthy). A crash already restarts the
     # container: scripts/start.sh stops it when the API or the UI stops.
@@ -30,7 +31,7 @@ services:
         - CMD
         - python
         - -c
-        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/_stcore/health', timeout=5)
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/api/health', timeout=5)
       interval: 30s
       timeout: 10s
       start_period: 120s

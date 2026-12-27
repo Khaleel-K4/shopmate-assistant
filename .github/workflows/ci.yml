@@ -179,14 +179,20 @@ jobs:
         run: >-
           docker run --detach --name shopmate --network none
           --env GEMINI_API_KEY --env JWT_SECRET_KEY --env DATABASE_URL
+          --env SHOPMATE_UI=react --env SHOPMATE_INVOICE_MODE=samples
           shopmate:ci
 
       - name: Check that the API and the UI both answer
         env:
           CHECK: |
             import urllib.request
-            urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=2)
-            urllib.request.urlopen("http://127.0.0.1:7860/_stcore/health", timeout=2)
+            import json, re
+            base = "http://127.0.0.1:7860"
+            def get(path):
+                return urllib.request.urlopen(base + path, timeout=3).read()
+            assert json.loads(get("/api/health"))["status"] == "ok"
+            js = re.search(rb'src="(/assets/[^"]+\.js)"', get("/"))
+            assert js and get(js[1].decode())
         run: |
           for _ in $(seq 1 60); do
             if [ "$(docker inspect --format '{{.State.Running}}' shopmate)" != "true" ]; then
@@ -194,7 +200,7 @@ jobs:
               exit 1
             fi
             if docker exec shopmate python -c "$CHECK" 2>/dev/null; then
-              echo "API (internal port 8000) and UI (port 7860) are up."
+              echo "React bundle and /api/health are up."
               exit 0
             fi
             sleep 2

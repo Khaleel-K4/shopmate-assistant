@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from shopmate.api import auth, chat, health, orders, staff, staff_ask, tickets
 from shopmate.config import get_settings
@@ -20,7 +21,10 @@ from shopmate.rate_limiter import RateLimiter, RateLimits
 
 
 def create_app(
-    load_models_on_startup: bool = True, rate_limits: RateLimits | None = None
+    load_models_on_startup: bool = True,
+    rate_limits: RateLimits | None = None,
+    *,
+    public_dir: str | None = None,
 ) -> FastAPI:
     """Build the app.
 
@@ -44,6 +48,7 @@ def create_app(
         description="Retail support and analytics in Arabic and English for a fictional store.",
         version="0.1.0",
         lifespan=lifespan,
+        openapi_url=None if public_dir else "/openapi.json",
     )
     # One limiter per app, so its counts are shared by all requests (api/limits.py).
     if rate_limits is None:
@@ -57,14 +62,16 @@ def create_app(
         detail = [{key: error[key] for key in ("loc", "type", "msg")} for error in exc.errors()]
         return JSONResponse(status_code=422, content={"detail": detail})
 
-    app.include_router(health.router)
-    app.include_router(auth.router)
-    app.include_router(chat.router)
-    app.include_router(orders.router)
-    app.include_router(tickets.router)
-    app.include_router(staff.router)
-    app.include_router(staff_ask.router)
+    for module in (health, auth, chat, orders, tickets, staff, staff_ask):
+        app.include_router(module.router, prefix="/api" if public_dir else "")
+    if public_dir:
+        app.mount("/", StaticFiles(directory=public_dir, html=True), name="react")
     return app
+
+
+def production() -> FastAPI:
+    """Serve the built frontend and its same-origin API behind Caddy."""
+    return create_app(public_dir="/app/public")
 
 
 app = create_app()

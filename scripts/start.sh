@@ -14,6 +14,13 @@
 
 set -eu
 
+# Only the AWS Compose service opts in. Its sole ingress is Caddy, which
+# replaces forwarding headers. Never publish this container port directly.
+if [ "${SHOPMATE_UI:-streamlit}" = react ]; then
+    exec uvicorn shopmate.api.app:production --factory --host 0.0.0.0 --port 7860 \
+        --proxy-headers --forwarded-allow-ips='*'
+fi
+
 API_URL="http://127.0.0.1:8000"
 
 # 1. Start the API in the background ("&"), so this script can go on.
